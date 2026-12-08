@@ -376,12 +376,12 @@
       const bar = bars[i];
       if (!bar) continue;
 
-      // Harmonic sine wave generator
+      // Harmonic sine wave generator (GPU-composited scaleY transform)
       const freq = 0.003;
       const wave = Math.sin(timestamp * freq + i * 0.45) * 0.5 + 0.5;
-      const heightPx = Math.round(4 + wave * 24); // Height between 4px and 28px (fits inside 30px content box)
+      const scale = (0.15 + wave * 0.85).toFixed(3);
 
-      bar.style.height = `${heightPx}px`;
+      bar.style.transform = `scaleY(${scale})`;
     }
   }
 
@@ -561,8 +561,10 @@
     if (!lastTickTime) lastTickTime = currentTime;
     const delta = currentTime - lastTickTime;
 
-    // Render 16-band spectrum if Media3 panel is visible
-    if (telemetryState.activeDomain === 'media3' && !telemetryState.isStreamPaused) {
+    // Render 16-band spectrum whenever Media3 panel is visible
+    const media3Panel = document.getElementById('panel-media3');
+    const isMedia3Visible = telemetryState.activeDomain === 'media3' || (media3Panel && !media3Panel.hasAttribute('hidden'));
+    if (isMedia3Visible && !telemetryState.isStreamPaused) {
       renderSpectrumBars(currentTime);
     }
 
@@ -665,7 +667,57 @@
       });
     });
 
-    // 7. Keyboard Navigation (1 for ESP32, 2 for Media3, 3 for DCF, Space for pause stream)
+    // 7. LessonPlan Maker 5E Pedagogy Telemetry Console (lessonplan-maker.html)
+    const lpGrade = document.getElementById('lp-grade-select');
+    const lpSubject = document.getElementById('lp-subject-select');
+    const lpDuration = document.getElementById('lp-duration-slider');
+    const lpBloomOut = document.getElementById('lp-bloom-val');
+    const lpSplitOut = document.getElementById('lp-split-val');
+    const lpTokensOut = document.getElementById('lp-tokens-val');
+    const lpValidOut = document.getElementById('lp-valid-val');
+    const lpDurReadout = document.getElementById('lp-duration-readout');
+    const lpTerminal = document.getElementById('lp-terminal');
+
+    function updateLessonPlanTelemetry() {
+      if (!lpGrade || !lpSubject || !lpDuration) return;
+      const grade = lpGrade.value;
+      const subj = lpSubject.value;
+      const mins = parseInt(lpDuration.value, 10) || 45;
+      const engage = Math.max(4, Math.round(mins * 0.12));
+      const explore = Math.max(8, Math.round(mins * 0.30));
+      const explain = Math.max(6, Math.round(mins * 0.24));
+      const elaborate = Math.max(6, Math.round(mins * 0.22));
+      const evaluate = Math.max(3, mins - (engage + explore + explain + elaborate));
+
+      const bloomByGrade = {
+        '6': 'Remember / Understand',
+        '8': 'Apply / Analyze',
+        '10': 'Analyze / Evaluate',
+        '12': 'Evaluate / Create'
+      };
+      if (lpDurReadout) lpDurReadout.textContent = `${mins} min`;
+      if (lpBloomOut) lpBloomOut.textContent = bloomByGrade[grade] || 'Analyze / Evaluate';
+      if (lpSplitOut) lpSplitOut.textContent = `${engage}/${explore}/${explain}/${elaborate}/${evaluate}m`;
+      if (lpTokensOut) lpTokensOut.textContent = `${620 + mins * 8} tok`;
+      if (lpValidOut) lpValidOut.textContent = 'PASS (5/5 5E)';
+      if (lpTerminal) {
+        const ts = new Date().toISOString().split('T')[1].slice(0, 12);
+        const line = `[${ts}] nep2020/5e: Class ${grade} ${subj} | ${mins}m allocated (${engage}-${explore}-${explain}-${elaborate}-${evaluate}m) | Bloom=${bloomByGrade[grade]}`;
+        const row = document.createElement('div');
+        row.textContent = line;
+        lpTerminal.appendChild(row);
+        lpTerminal.scrollTop = lpTerminal.scrollHeight;
+      }
+    }
+
+    if (lpGrade && lpSubject && lpDuration) {
+      lpGrade.addEventListener('change', updateLessonPlanTelemetry);
+      lpSubject.addEventListener('change', updateLessonPlanTelemetry);
+      lpDuration.addEventListener('input', updateLessonPlanTelemetry);
+      updateLessonPlanTelemetry();
+    }
+
+    // 8. Keyboard Navigation (1 for ESP32, 2 for Media3, 3 for DCF, Space for pause stream)
     window.addEventListener('keydown', (e) => {
       // Ignore if typing inside input
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;

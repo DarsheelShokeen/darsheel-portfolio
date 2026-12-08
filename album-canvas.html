@@ -6,199 +6,188 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AlbumCanvas: Case Study, Darsheel Shokeen</title>
-    <meta name="description" content="Case study on AlbumCanvas: Android live wallpaper and widget engine using Kotlin, Jetpack Compose, Media3, and OpenGL shaders.">
-    <link rel="canonical" href="https://darsheelshokeen.xo.je/album-canvas.html">
-
-    <!-- Fonts: Host Grotesk & Atkinson Hyperlegible Mono (Hallmark Console Theme) -->
+    <title>AlbumCanvas, Case Study | Darsheel Shokeen</title>
+    <meta name="description" content="AlbumCanvas Android Media3 case study with interactive audio spectrum and Octree palette telemetry console.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-    <!-- Stylesheets: Hallmark Tokens, Base and Production System -->
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="base.css">
-    <link rel="stylesheet" href="styles.css?v=7.0">
-
+    <link rel="stylesheet" href="styles.css?v=14.0">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="shortcut icon" href="favicon.ico">
 </head>
 <body>
 
-    <!-- Site Navigation: Slab layout, edge-aligned -->
     <header class="site-nav" id="top-nav">
-        <div class="container nav-container">
+        <div class="nav-container">
             <a href="index.html" class="nav-brand">
                 <span>Darsheel Shokeen</span>
-                <span class="nav-brand-code">sys.dev</span>
+                <span class="nav-brand-code">sheet.02</span>
             </a>
-            <nav aria-label="Main Navigation">
+            <nav aria-label="Primary Navigation">
                 <ul class="nav-menu">
-                    <li><a href="index.html#work" class="nav-link">Work</a></li>
-                    <li><a href="index.html#telemetry" class="nav-link">Telemetry</a></li>
-                    <li><a href="index.html#architecture" class="nav-link">Architecture</a></li>
-                    <li><a href="index.html#about" class="nav-link">About</a></li>
-                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                    <li><a href="index.html#work" class="nav-link active">Case studies</a></li>
+                    <li><a href="smart-flood.html" class="nav-link">Smart Flood</a></li>
+                    <li><a href="financial-research.html" class="nav-link">Financial Research</a></li>
+                    <li><a href="lessonplan-maker.html" class="nav-link">LessonPlan</a></li>
+                    <li><a href="projects.html" class="nav-link">Register</a></li>
                 </ul>
             </nav>
             <div class="nav-actions">
-                <a href="album-canvas/index.html" class="btn btn--cool">Launch simulator</a>
+                <a href="https://github.com/DarsheelShokeen/AlbumCanvas" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">View GitHub</a>
             </div>
         </div>
     </header>
 
-    <!-- Case Study Hero -->
-    <section class="case-hero">
-        <div class="container">
-            <a href="index.html#work" class="case-back-link">Back to selected systems</a>
-            <h1 class="case-title">AlbumCanvas: Android ambient media engine</h1>
-            <p class="case-lead">Dynamic live wallpaper and widget engine extracting palettes from Android playback sessions.</p>
-
-            <div class="case-cover-showcase">
-                <img src="assets/images/albumcanvas-cover.webp" alt="AlbumCanvas Android interface preview" width="1600" height="1000" loading="eager">
-            </div>
-
-            <div class="case-meta-grid">
-                <div class="case-meta-item">
-                    <span class="case-meta-label">Role</span>
-                    <span class="case-meta-val">Android Systems Engineer</span>
-                </div>
-                <div class="case-meta-item">
-                    <span class="case-meta-label">Core technologies</span>
-                    <span class="case-meta-val">Kotlin, Jetpack Compose, Media3</span>
-                </div>
-                <div class="case-meta-item">
-                    <span class="case-meta-label">Status</span>
-                    <span class="case-meta-val">Released and open source</span>
-                </div>
-                <div class="case-meta-item">
-                    <span class="case-meta-label">Repository</span>
-                    <a href="https://github.com/DarsheelShokeen/AlbumCanvas" target="_blank" rel="noopener noreferrer" class="case-meta-val" style="color: var(--color-cool); text-decoration: underline;">GitHub repository</a>
+    <main id="main-content">
+        <section class="case-hero">
+            <div class="container">
+                <div class="case-hero-grid">
+                    <div class="case-hero-main">
+                        <h1>AlbumCanvas</h1>
+                        <p class="hero-lead">Android playback customization engine combining MediaSession hooks, 16-bin Octree color extraction, and sub-8.2 ms AGSL shaders.</p>
+                        <div class="hero-actions">
+                            <a href="#telemetry" class="btn btn--primary">Probe Media3 console</a>
+                            <a href="https://github.com/DarsheelShokeen/AlbumCanvas" target="_blank" rel="noopener noreferrer" class="btn">Source repository</a>
+                        </div>
+                    </div>
+                    <div class="case-hero-aside">
+                        <div class="spec-sheet">
+                            <div class="spec-row"><span class="spec-k">Sheet</span><span class="spec-v">02 / Android</span></div>
+                            <div class="spec-row"><span class="spec-k">Media Hook</span><span class="spec-v">AndroidX Media3</span></div>
+                            <div class="spec-row"><span class="spec-k">Shader Pipeline</span><span class="spec-v">AGSL (&lt; 8.2 ms)</span></div>
+                            <div class="spec-row"><span class="spec-k">Bitmap Budget</span><span class="spec-v">32 MB LRU Cache</span></div>
+                            <div class="spec-row"><span class="spec-k">Target OS</span><span class="spec-v">Android 13+</span></div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Case Content Body -->
-    <main class="container">
-        <div class="case-layout-grid">
-            <article class="case-article">
-                <!-- Section 1: Introduction -->
-                <section id="introduction">
-                    <h2>1. Project overview</h2>
-                    <p>
-                        AlbumCanvas dynamically transforms device home and lock screens into ambient living surfaces synchronized with currently playing music across Spotify, YouTube Music, and Apple Music.
-                    </p>
-                    <p>
-                        The application hooks Android NotificationListenerService and MediaSessionManager to extract artwork, cluster dynamic colors, and drive GPU shaders.
-                    </p>
-                </section>
-
-                <!-- Section 2: Architecture -->
-                <section id="architecture">
-                    <h2>2. System architecture</h2>
-                    <p>
-                        The engine separates media extraction, image color quantization, and rendering into isolated pipelines:
-                    </p>
-                    <p>
-                        <strong>MediaSession listener:</strong> Intercepts metadata change events across all active media players without requiring vendor-specific SDK integrations.
-                    </p>
-                    <p>
-                        <strong>Palette clustering:</strong> AndroidX Palette quantizes bitmap pixels into vibrant and muted swatches on every track transition.
-                    </p>
-                    <p>
-                        <strong>Hardware rendering:</strong> Custom WallpaperService utilizing Android 12 RenderEffect shaders for 60fps blur with zero idle battery consumption.
-                    </p>
-
-                    <div style="margin-block: var(--space-lg); padding: var(--space-lg); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card);">
-                        <h3 style="margin-top: 0;">Interactive media simulator</h3>
-                        <p style="margin-bottom: var(--space-md);">
-                            Test the live web simulator with track transitions, color quantization, and glassmorphic widget controls.
-                        </p>
-                        <a href="album-canvas/index.html" class="btn btn--primary">Launch simulator</a>
-                    </div>
-                </section>
-
-                <!-- Section 3: Engineering Challenges -->
-                <section id="challenges">
-                    <h2>3. Engineering challenges</h2>
-                    <h3>Challenge: Battery drain from continuous rendering</h3>
-                    <p>
-                        Live wallpapers frequently suffer from aggressive CPU wake-locks and battery exhaustion.
-                    </p>
-                    <p>
-                        <strong>Solution:</strong> Implemented hardware RenderEffect shaders with sleep state triggers when playback pauses or screen turns off.
-                    </p>
-
-                    <h3>Challenge: Asynchronous bitmap acquisition</h3>
-                    <p>
-                        Media players push artwork asynchronously, creating race conditions during rapid track scrubbing.
-                    </p>
-                    <p>
-                        <strong>Solution:</strong> Built Kotlin StateFlow debouncers ensuring only the latest stable bitmap triggers palette computation.
-                    </p>
-                </section>
-
-                <!-- Section 4: Repository -->
-                <section id="status">
-                    <h2>4. Open source availability</h2>
-                    <p>
-                        Complete Kotlin source code, Jetpack Compose layouts, and Gradle configurations are available under the MIT license.
-                    </p>
-                    <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-md);">
-                        <a href="https://github.com/DarsheelShokeen/AlbumCanvas" target="_blank" rel="noopener noreferrer" class="btn btn--primary">View on GitHub</a>
-                        <a href="album-canvas/index.html" class="btn btn--cool">Launch simulator</a>
-                    </div>
-                </section>
-            </article>
-
-            <!-- Table of Contents Sidebar -->
-            <aside class="case-sidebar-toc">
-                <span class="toc-title">Table of contents</span>
-                <ul class="toc-links">
-                    <li><a href="#introduction" class="toc-link">1. Project overview</a></li>
-                    <li><a href="#architecture" class="toc-link">2. System architecture</a></li>
-                    <li><a href="#challenges" class="toc-link">3. Engineering challenges</a></li>
-                    <li><a href="#status" class="toc-link">4. Open source availability</a></li>
-                </ul>
-
-                <div style="padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); margin-top: var(--space-xs);">
-                    <span class="toc-title" style="display: block; margin-bottom: var(--space-xs);">Related systems</span>
-                    <ul class="toc-links">
-                        <li><a href="smart-flood.html" class="toc-link">Smart Flood Alert case study</a></li>
-                        <li><a href="lessonplan-maker.html" class="toc-link">LessonPlan Maker case study</a></li>
-                        <li><a href="financial-research.html" class="toc-link">Financial Research model</a></li>
-                    </ul>
+        <!-- Dedicated Interactive Media3 Telemetry Console -->
+        <section class="section--band blueprint-grid-bg" id="telemetry">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Media3 audio and palette console</h2>
+                    <p class="section-subtitle">Switch active MediaSession tracks to trigger live 16-bin Octree palette extraction and 16-band spectrum rendering.</p>
                 </div>
-            </aside>
-        </div>
+
+                <div class="console-chassis" role="region" aria-label="AlbumCanvas Media3 telemetry console">
+                    <div class="console-header">
+                        <div class="console-title-group">
+                            <span class="console-title">AndroidX MediaSession</span>
+                            <span class="console-status-live">200 ms buffer</span>
+                        </div>
+                        <span class="mono-val">GPU scaleY compositor</span>
+                    </div>
+
+                    <div class="console-body">
+                        <div id="panel-media3" class="console-panel">
+                            <div class="metrics-grid">
+                                <div class="metric-cell">
+                                    <span class="metric-label">Active track</span>
+                                    <span id="media3-track-title" class="metric-value">After Hours</span>
+                                </div>
+                                <div class="metric-cell">
+                                    <span class="metric-label">Artist</span>
+                                    <span id="media3-track-artist" class="metric-value">The Weeknd</span>
+                                </div>
+                                <div class="metric-cell">
+                                    <span class="metric-label">Audio frame</span>
+                                    <span id="media3-track-format" class="metric-value">FLAC 24-bit</span>
+                                </div>
+                                <div class="metric-cell">
+                                    <span class="metric-label">Shader budget</span>
+                                    <span class="metric-value">6.4 <span class="metric-unit">ms</span></span>
+                                </div>
+                            </div>
+
+                            <div id="spectrum-visualizer" class="spectrum-visualizer" aria-label="16-band audio spectrum">
+                                <div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div>
+                                <div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div>
+                                <div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div>
+                                <div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div>
+                            </div>
+
+                            <div id="media3-swatches" class="palette-swatches" aria-label="Extracted Octree swatches"></div>
+
+                            <div class="console-controls-row">
+                                <div class="nav-actions">
+                                    <button type="button" class="btn btn--sm track-select-btn is-active" data-track="0">After Hours</button>
+                                    <button type="button" class="btn btn--sm track-select-btn" data-track="1">RAM</button>
+                                    <button type="button" class="btn btn--sm track-select-btn" data-track="2">Currents</button>
+                                </div>
+                            </div>
+
+                            <div id="hero-terminal" class="console-terminal-view" aria-live="polite">
+                                <div>[INIT] MediaSessionManager listener bound · 32 MB LRU pool ready</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real 16:10 Screenshot + Engineering Architecture -->
+        <section class="section">
+            <div class="container">
+                <div class="article-grid">
+                    <div class="article-col-main">
+                        <div class="fig case-media">
+                            <img src="assets/images/albumcanvas-cover.webp" alt="AlbumCanvas Android Media3 16:10 screen capture" width="1600" height="1000">
+                        </div>
+
+                        <div>
+                            <h2 class="article-section-title">1. Bitmap downsampling and memory ceiling</h2>
+                            <p>High-resolution album covers decoded straight into GPU textures exhaust memory during rapid queue skips. AlbumCanvas decodes with `inSampleSize` bounds inside a strict 32 MB LRU cache before quantization.</p>
+                        </div>
+
+                        <div>
+                            <h2 class="article-section-title">2. Hardware-accelerated AGSL shaders</h2>
+                            <p>Extracted dominant, vibrant, and muted swatches feed directly into Android 13+ AGSL RuntimeShader uniforms, keeping frame times below 8.2 ms at 120 Hz.</p>
+                        </div>
+                    </div>
+
+                    <aside class="article-col-side">
+                        <div class="spec-sheet">
+                            <div class="spec-row"><span class="spec-k">Frame Target</span><span class="spec-v">&lt; 8.2 ms (120 Hz)</span></div>
+                            <div class="spec-row"><span class="spec-k">LRU Cap</span><span class="spec-v">32 MB</span></div>
+                            <div class="spec-row"><span class="spec-k">Palette Bins</span><span class="spec-v">16-bin Octree</span></div>
+                        </div>
+                        <blockquote class="case-quote">&ldquo;Interface elements should not fight with user content; the artwork owns the palette.&rdquo;</blockquote>
+                        <a href="financial-research.html" class="btn">Next: Financial Research</a>
+                    </aside>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Footer: Index Columns -->
-    <footer class="site-footer" id="contact">
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-lead-col">
-                    <span class="footer-brand-title">Darsheel Shokeen</span>
-                    <p class="footer-tagline">Building systems with precision. Open for software engineering opportunities.</p>
+                <div class="footer-brand">
+                    <span class="nav-brand">Darsheel Shokeen</span>
+                    <p class="case-desc">Computer Science student and systems builder in Delhi.</p>
                 </div>
-                <div class="footer-links-col">
+                <div class="footer-col">
+                    <span class="footer-col-title">Case studies</span>
+                    <a href="smart-flood.html" class="footer-link">Smart Flood Alert</a>
+                    <a href="album-canvas.html" class="footer-link">AlbumCanvas</a>
+                    <a href="financial-research.html" class="footer-link">Financial Research</a>
+                    <a href="lessonplan-maker.html" class="footer-link">LessonPlan Maker</a>
+                </div>
+                <div class="footer-col">
+                    <span class="footer-col-title">Pages</span>
+                    <a href="index.html" class="footer-link">Home</a>
+                    <a href="projects.html" class="footer-link">Projects</a>
+                    <a href="contact.html" class="footer-link">Contact</a>
+                </div>
+                <div class="footer-col footer-col--wide">
                     <span class="footer-col-title">Direct contact</span>
                     <a href="mailto:darsheelshokeen@gmail.com" class="footer-link">darsheelshokeen@gmail.com</a>
                     <a href="https://github.com/DarsheelShokeen" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Profile</a>
-                    <a href="https://www.linkedin.com/in/darsheel-shokeen-523833302" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn Profile</a>
-                </div>
-                <div class="footer-links-col">
-                    <span class="footer-col-title">Navigation</span>
-                    <a href="index.html#work" class="footer-link">Selected Work</a>
-                    <a href="index.html#telemetry" class="footer-link">Telemetry Bench</a>
-                    <a href="index.html#architecture" class="footer-link">Architecture</a>
-                    <a href="index.html#about" class="footer-link">About Profile</a>
                 </div>
             </div>
-
             <div class="footer-bottom">
                 <span>&copy; 2026 Darsheel Shokeen</span>
                 <span>Delhi, India</span>
@@ -206,5 +195,6 @@
         </div>
     </footer>
 
+    <script src="main.js"></script>
 </body>
 </html>

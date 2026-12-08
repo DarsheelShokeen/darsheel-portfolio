@@ -6,217 +6,193 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Flood Alert: Case Study, Darsheel Shokeen</title>
-    <meta name="description" content="Case study on Smart Flood Alert: An IoT urban early warning telemetry system using ESP32 edge probes and FastAPI backend.">
-    <link rel="canonical" href="https://darsheelshokeen.xo.je/smart-flood.html">
-
-    <!-- Fonts: Host Grotesk & Atkinson Hyperlegible Mono (Hallmark Console Theme) -->
+    <title>Smart Flood Alert, Case Study | Darsheel Shokeen</title>
+    <meta name="description" content="Smart Flood Alert case study with interactive ESP32 ADC and moving-median debounce telemetry console.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-    <!-- Stylesheets: Hallmark Tokens, Base and Production System -->
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="base.css">
-    <link rel="stylesheet" href="styles.css?v=7.0">
-
+    <link rel="stylesheet" href="styles.css?v=14.0">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="shortcut icon" href="favicon.ico">
 </head>
 <body>
 
-    <!-- Site Navigation: Slab layout, edge-aligned -->
     <header class="site-nav" id="top-nav">
-        <div class="container nav-container">
+        <div class="nav-container">
             <a href="index.html" class="nav-brand">
                 <span>Darsheel Shokeen</span>
-                <span class="nav-brand-code">sys.dev</span>
+                <span class="nav-brand-code">sheet.01</span>
             </a>
-            <nav aria-label="Main Navigation">
+            <nav aria-label="Primary Navigation">
                 <ul class="nav-menu">
-                    <li><a href="index.html#work" class="nav-link">Work</a></li>
-                    <li><a href="index.html#telemetry" class="nav-link">Telemetry</a></li>
-                    <li><a href="index.html#architecture" class="nav-link">Architecture</a></li>
-                    <li><a href="index.html#about" class="nav-link">About</a></li>
-                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                    <li><a href="index.html#work" class="nav-link active">Case studies</a></li>
+                    <li><a href="album-canvas.html" class="nav-link">AlbumCanvas</a></li>
+                    <li><a href="financial-research.html" class="nav-link">Financial Research</a></li>
+                    <li><a href="lessonplan-maker.html" class="nav-link">LessonPlan</a></li>
+                    <li><a href="projects.html" class="nav-link">Register</a></li>
                 </ul>
             </nav>
             <div class="nav-actions">
-                <a href="smart-flood/index.html" class="btn btn--cool">Launch dashboard</a>
+                <a href="https://github.com/DarsheelShokeen/Smart-Flood-Alert" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">View GitHub</a>
             </div>
         </div>
     </header>
 
-    <!-- Case Study Hero -->
-    <section class="case-hero">
-        <div class="container">
-            <a href="index.html#work" class="case-back-link">Back to selected systems</a>
-            <h1 class="case-title">Smart Flood Alert: IoT water telemetry pipeline</h1>
-            <p class="case-lead">IoT early warning hardware and cloud telemetry platform detecting urban flash floods.</p>
-
-            <div class="case-cover-showcase">
-                <img src="assets/images/smartflood-cover.webp" alt="Smart Flood Alert Product Cover" width="1600" height="1000" loading="eager">
-            </div>
-
-            <div class="case-meta-grid">
-                <div class="case-meta-item">
-                    <span class="case-meta-label">Role</span>
-                    <span class="case-meta-val">Full Stack IoT and Backend Engineer</span>
-                </div>
-                <div class="case-meta-item">
-                    <span class="case-meta-label">Core technologies</span>
-                    <span class="case-meta-val">ESP32 (C++), FC-28 sensor, Python FastAPI</span>
-                </div>
-                <div class="case-meta-item">
-                    <span class="case-meta-label">Status</span>
-                    <span class="case-meta-val">Deployed and open source</span>
-                </div>
-                <div class="case-meta-item">
-                    <span class="case-meta-label">Repository</span>
-                    <a href="https://github.com/DarsheelShokeen/Smart-Flood-Alert" target="_blank" rel="noopener noreferrer" class="case-meta-val" style="color: var(--color-cool); text-decoration: underline;">GitHub repository</a>
+    <main id="main-content">
+        <section class="case-hero">
+            <div class="container">
+                <div class="case-hero-grid">
+                    <div class="case-hero-main">
+                        <h1>Smart Flood Alert</h1>
+                        <p class="hero-lead">Real-time ESP32 water-level telemetry node with a 4000 ms moving-median debounce filter and WhatsApp Cloud API emergency dispatch.</p>
+                        <div class="hero-actions">
+                            <a href="#telemetry" class="btn btn--primary">Probe ESP32 console</a>
+                            <a href="https://github.com/DarsheelShokeen/Smart-Flood-Alert" target="_blank" rel="noopener noreferrer" class="btn">Source repository</a>
+                        </div>
+                    </div>
+                    <div class="case-hero-aside">
+                        <div class="spec-sheet">
+                            <div class="spec-row"><span class="spec-k">Sheet</span><span class="spec-v">01 / Edge IoT</span></div>
+                            <div class="spec-row"><span class="spec-k">MCU / Pin</span><span class="spec-v">ESP32 GPIO 34</span></div>
+                            <div class="spec-row"><span class="spec-k">ADC Resolution</span><span class="spec-v">12-bit SAR (0-4095)</span></div>
+                            <div class="spec-row"><span class="spec-k">Debounce Window</span><span class="spec-v">10 samples / 4000 ms</span></div>
+                            <div class="spec-row"><span class="spec-k">Alert Channel</span><span class="spec-v">FastAPI + WhatsApp</span></div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Case Content Body -->
-    <main class="container">
-        <div class="case-layout-grid">
-            <article class="case-article">
-                <!-- Section 1: Introduction -->
-                <section id="introduction">
-                    <h2>1. Project introduction</h2>
-                    <p>
-                        Monsoon rains cause flash flooding in underpasses and low-lying sectors within minutes. Traditional municipal monitoring systems are sparse, leaving commuters vulnerable during sudden cloudbursts.
-                    </p>
-                    <p>
-                        Smart Flood Alert couples a low-cost sensing node with a telemetry backend delivering warnings over WhatsApp, the primary communication channel in India.
-                    </p>
-                </section>
-
-                <!-- Section 2: Problem Statement -->
-                <section id="problem">
-                    <h2>2. Problems addressed</h2>
-                    <p>
-                        Disaster dispatches often suffer from 30 to 60 minute broadcast latency. Submersible sensors degrade quickly from silt and corrosion. Standalone apps have high install friction.
-                    </p>
-                </section>
-
-                <!-- Section 3: Objectives -->
-                <section id="philosophy">
-                    <h2>3. System design objectives</h2>
-                    <p>
-                        Target alert propagation is under 5 seconds from edge sensor detection to smartphone notification. The system evaluates three discrete states: Nominal (under 40mm), Warning (40 to 70mm), and Critical (over 70mm).
-                    </p>
-                </section>
-
-                <!-- Section 4: Architecture -->
-                <section id="architecture">
-                    <h2>4. Technical architecture</h2>
-                    <p>
-                        The architecture comprises three synchronized tiers:
-                    </p>
-                    <p>
-                        <strong>Edge sensing:</strong> An ESP32 microcontroller with an FC-28 resistive moisture probe samples ADC pins at 10Hz, applies a moving median filter to eliminate wave noise, and transmits HTTP POST telemetry.
-                    </p>
-                    <p>
-                        <strong>FastAPI gateway:</strong> High-throughput Python service receiving JSON telemetry payloads, validating cryptographic tokens, and evaluating alert thresholds.
-                    </p>
-                    <p>
-                        <strong>Meta WhatsApp dispatch:</strong> Emergency evacuation alerts dispatched when water exceeds critical thresholds for more than 3 consecutive samples.
-                    </p>
-
-                    <div style="margin-block: var(--space-lg); padding: var(--space-lg); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card);">
-                        <h3 style="margin-top: 0;">Operational telemetry dashboard</h3>
-                        <p style="margin-bottom: var(--space-md);">
-                            Launch the operational console with simulated sensor telemetry, threshold toggles, and live trend charts.
-                        </p>
-                        <a href="smart-flood/index.html" class="btn btn--primary">Launch dashboard</a>
-                    </div>
-                </section>
-
-                <!-- Section 5: Challenges & Solutions -->
-                <section id="challenges">
-                    <h2>5. Challenges and solutions</h2>
-                    <h3>Challenge: False positives from splashing</h3>
-                    <p>
-                        Passing vehicles caused brief voltage spikes on sensor pins.
-                    </p>
-                    <p>
-                        <strong>Solution:</strong> Implemented temporal debounce on the ESP32 requiring 10 consecutive readings above threshold over a 4-second continuous window.
-                    </p>
-
-                    <h3>Challenge: Notification throttling</h3>
-                    <p>
-                        Sustained critical flood conditions risked triggering excessive WhatsApp messages.
-                    </p>
-                    <p>
-                        <strong>Solution:</strong> Built dynamic backoff in FastAPI sending an urgent broadcast followed by hourly delta status digests.
-                    </p>
-                </section>
-
-                <!-- Section 6: Status & Links -->
-                <section id="status">
-                    <h2>6. Current status and repository</h2>
-                    <p>
-                        Firmware in C++, cloud backend in FastAPI, and the web dashboard are open-sourced under the MIT license.
-                    </p>
-                    <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-md);">
-                        <a href="https://github.com/DarsheelShokeen/Smart-Flood-Alert" target="_blank" rel="noopener noreferrer" class="btn btn--primary">View on GitHub</a>
-                        <a href="smart-flood/index.html" class="btn btn--cool">Launch dashboard</a>
-                    </div>
-                </section>
-            </article>
-
-            <!-- Table of Contents Sidebar -->
-            <aside class="case-sidebar-toc">
-                <span class="toc-title">Table of contents</span>
-                <ul class="toc-links">
-                    <li><a href="#introduction" class="toc-link">1. Project introduction</a></li>
-                    <li><a href="#problem" class="toc-link">2. Problems addressed</a></li>
-                    <li><a href="#philosophy" class="toc-link">3. System design objectives</a></li>
-                    <li><a href="#architecture" class="toc-link">4. Technical architecture</a></li>
-                    <li><a href="#challenges" class="toc-link">5. Challenges and solutions</a></li>
-                    <li><a href="#status" class="toc-link">6. Current status and repository</a></li>
-                </ul>
-
-                <div style="padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); margin-top: var(--space-xs);">
-                    <span class="toc-title" style="display: block; margin-bottom: var(--space-xs);">Related systems</span>
-                    <ul class="toc-links">
-                        <li><a href="album-canvas.html" class="toc-link">AlbumCanvas Android case study</a></li>
-                        <li><a href="lessonplan-maker.html" class="toc-link">LessonPlan Maker case study</a></li>
-                        <li><a href="financial-research.html" class="toc-link">Financial Research model</a></li>
-                    </ul>
+        <!-- Dedicated Interactive Telemetry Console -->
+        <section class="section--band blueprint-grid-bg" id="telemetry">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">ESP32 ADC telemetry console</h2>
+                    <p class="section-subtitle">Drag the depth probe or inject a transient 92 mm spike to verify moving-median suppression.</p>
                 </div>
-            </aside>
-        </div>
+
+                <div class="console-chassis" role="region" aria-label="Smart Flood Alert ESP32 telemetry console">
+                    <div class="console-header">
+                        <div class="console-title-group">
+                            <span class="console-title">Node ESP32-WROOM-32</span>
+                            <span class="console-status-live">50 Hz polling</span>
+                        </div>
+                        <span class="mono-val">Dry baseline: 1420 counts</span>
+                    </div>
+
+                    <div class="console-body">
+                        <div id="panel-esp32" class="console-panel">
+                            <div class="metrics-grid">
+                                <div class="metric-cell">
+                                    <span class="metric-label">Water depth</span>
+                                    <span id="hero-esp32-depth" class="metric-value">24.2 <span class="metric-unit">mm</span></span>
+                                </div>
+                                <div class="metric-cell">
+                                    <span class="metric-label">Raw adc count</span>
+                                    <span id="hero-esp32-counts" class="metric-value">2067</span>
+                                </div>
+                                <div class="metric-cell">
+                                    <span class="metric-label">Voltage</span>
+                                    <span id="hero-esp32-volts" class="metric-value">1.666 <span class="metric-unit">V</span></span>
+                                </div>
+                                <div class="metric-cell">
+                                    <span class="metric-label">Debounce status</span>
+                                    <span id="hero-esp32-status" class="metric-value metric-value--ok">Nominal (&lt; 40mm)</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="metric-label">10-sample sliding median buffer</div>
+                                <div id="debounce-buffer-cells" class="debounce-strip" aria-label="10-sample moving median buffer">
+                                    <span class="buffer-cell buffer-cell--ok"></span><span class="buffer-cell buffer-cell--ok"></span>
+                                    <span class="buffer-cell buffer-cell--ok"></span><span class="buffer-cell buffer-cell--ok"></span>
+                                    <span class="buffer-cell buffer-cell--ok"></span><span class="buffer-cell buffer-cell--ok"></span>
+                                    <span class="buffer-cell buffer-cell--ok"></span><span class="buffer-cell buffer-cell--ok"></span>
+                                    <span class="buffer-cell buffer-cell--ok"></span><span class="buffer-cell buffer-cell--ok"></span>
+                                </div>
+                            </div>
+
+                            <div class="console-controls-row">
+                                <div class="slider-group">
+                                    <label for="hero-depth-slider" class="slider-label">Probe depth (mm):</label>
+                                    <input type="range" id="hero-depth-slider" class="range-input" min="0" max="100" step="0.5" value="24">
+                                </div>
+                                <div class="nav-actions">
+                                    <button type="button" id="hero-btn-spike" class="btn btn--sm">Inject 92mm spike</button>
+                                    <button type="button" id="hero-btn-flood" class="btn btn--sm">Simulate flood</button>
+                                </div>
+                            </div>
+
+                            <div id="hero-terminal" class="console-terminal-view" aria-live="polite">
+                                <div>[INIT] GPIO 34 50Hz polling online, 1420 baseline</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real 16:10 Screenshot + Engineering Architecture -->
+        <section class="section">
+            <div class="container">
+                <div class="article-grid">
+                    <div class="article-col-main">
+                        <div class="fig case-media">
+                            <img src="assets/images/smartflood-cover.webp" alt="Smart Flood Alert telemetry dashboard 16:10 screenshot" width="1600" height="1000">
+                        </div>
+
+                        <div>
+                            <h2 class="article-section-title">1. Problem and signal constraints</h2>
+                            <p>Low-cost water sensors suffer from electrical bounce and surface ripples. Broadcasting raw ADC readings straight to emergency webhooks triggers repeated false alarms during heavy rain.</p>
+                        </div>
+
+                        <div>
+                            <h2 class="article-section-title">2. Firmware debounce and FastAPI backoff</h2>
+                            <p>The ESP32 maintains a 10-sample sliding median buffer sampled across a 4000 ms window. Isolated 92 mm spikes never shift the median into the Warning (&ge; 40 mm) or Critical (&ge; 70 mm) band, while the FastAPI backend rate-limits WhatsApp alerts per state transition.</p>
+                        </div>
+                    </div>
+
+                    <aside class="article-col-side">
+                        <div class="spec-sheet">
+                            <div class="spec-row"><span class="spec-k">Nominal</span><span class="spec-v">&lt; 40 mm</span></div>
+                            <div class="spec-row"><span class="spec-k">Warning</span><span class="spec-v">40 to 69.9 mm</span></div>
+                            <div class="spec-row"><span class="spec-k">Critical</span><span class="spec-v">&ge; 70 mm</span></div>
+                        </div>
+                        <blockquote class="case-quote">&ldquo;Emergency notifications must meet people where they already are, with zero false alarms.&rdquo;</blockquote>
+                        <a href="album-canvas.html" class="btn">Next: AlbumCanvas</a>
+                    </aside>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Footer: Index Columns -->
-    <footer class="site-footer" id="contact">
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-lead-col">
-                    <span class="footer-brand-title">Darsheel Shokeen</span>
-                    <p class="footer-tagline">Building systems with precision. Open for software engineering opportunities.</p>
+                <div class="footer-brand">
+                    <span class="nav-brand">Darsheel Shokeen</span>
+                    <p class="case-desc">Computer Science student and systems builder in Delhi.</p>
                 </div>
-                <div class="footer-links-col">
+                <div class="footer-col">
+                    <span class="footer-col-title">Case studies</span>
+                    <a href="smart-flood.html" class="footer-link">Smart Flood Alert</a>
+                    <a href="album-canvas.html" class="footer-link">AlbumCanvas</a>
+                    <a href="financial-research.html" class="footer-link">Financial Research</a>
+                    <a href="lessonplan-maker.html" class="footer-link">LessonPlan Maker</a>
+                </div>
+                <div class="footer-col">
+                    <span class="footer-col-title">Pages</span>
+                    <a href="index.html" class="footer-link">Home</a>
+                    <a href="projects.html" class="footer-link">Projects</a>
+                    <a href="contact.html" class="footer-link">Contact</a>
+                </div>
+                <div class="footer-col footer-col--wide">
                     <span class="footer-col-title">Direct contact</span>
                     <a href="mailto:darsheelshokeen@gmail.com" class="footer-link">darsheelshokeen@gmail.com</a>
                     <a href="https://github.com/DarsheelShokeen" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Profile</a>
-                    <a href="https://www.linkedin.com/in/darsheel-shokeen-523833302" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn Profile</a>
-                </div>
-                <div class="footer-links-col">
-                    <span class="footer-col-title">Navigation</span>
-                    <a href="index.html#work" class="footer-link">Selected Work</a>
-                    <a href="index.html#telemetry" class="footer-link">Telemetry Bench</a>
-                    <a href="index.html#architecture" class="footer-link">Architecture</a>
-                    <a href="index.html#about" class="footer-link">About Profile</a>
                 </div>
             </div>
-
             <div class="footer-bottom">
                 <span>&copy; 2026 Darsheel Shokeen</span>
                 <span>Delhi, India</span>
@@ -224,5 +200,6 @@
         </div>
     </footer>
 
+    <script src="main.js"></script>
 </body>
 </html>

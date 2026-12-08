@@ -7,18 +7,18 @@
     <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Darsheel Shokeen, Software and Systems Engineer</title>
-    <meta name="description" content="Portfolio of Darsheel Shokeen: Computer Science student in Delhi. Edge IoT, Android Media3, and valuation modeling.">
+    <meta name="description" content="Portfolio of Darsheel Shokeen: Computer Science student in Delhi. Edge IoT, Android Media3, EdTech, and valuation modeling.">
     <link rel="canonical" href="https://darsheelshokeen.xo.je/">
 
-    <!-- Typography: Geist & Geist Mono -->
+    <!-- Typography: Chakra Petch, IBM Plex Sans, IBM Plex Mono (Blueprint Theme) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 
-    <!-- Stylesheets: Hallmark Tokens, Base and Production System -->
+    <!-- Stylesheets: Blueprint Tokens, Base and Production System -->
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="base.css">
-    <link rel="stylesheet" href="styles.css?v=13.0">
+    <link rel="stylesheet" href="styles.css?v=14.0">
 
     <!-- Favicon Suite -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -28,451 +28,371 @@
 </head>
 <body>
 
-    <!-- Site Navigation: Slab layout, edge-aligned -->
+    <!-- Site Navigation: Square floating keylined rail -->
     <header class="site-nav" id="top-nav">
-        <div class="container nav-container">
-            <a href="index.html" class="nav-brand">
+        <div class="nav-container">
+            <a href="#hero" class="nav-brand">
                 <span>Darsheel Shokeen</span>
                 <span class="nav-brand-code">sys.dev</span>
             </a>
-            <nav aria-label="Main Navigation">
+
+            <nav aria-label="Primary Navigation">
                 <ul class="nav-menu">
-                    <li><a href="#work" class="nav-link">Work</a></li>
-                    <li><a href="#hero" class="nav-link">Telemetry</a></li>
-                    <li><a href="#index" class="nav-link">Audit index</a></li>
-                    <li><a href="#architecture" class="nav-link">Architecture</a></li>
-                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#work" class="nav-link active">Case studies</a></li>
+                    <li><a href="#telemetry" class="nav-link">Telemetry</a></li>
+                    <li><a href="#index" class="nav-link">Register</a></li>
+                    <li><a href="#architecture" class="nav-link">Decisions</a></li>
+                    <li><a href="#about" class="nav-link">Profile</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
             </nav>
+
             <div class="nav-actions">
-                <a href="#contact" class="btn btn--primary">Get in touch</a>
+                <a href="mailto:darsheelshokeen@gmail.com" class="btn btn--primary btn--sm">Email direct</a>
             </div>
         </div>
     </header>
 
     <main id="main-content">
 
-        <!-- Section 1: Hero (Ledge Posture) -->
-        <section class="hero-section" id="hero">
-            <div class="container hero-ledge-container">
+        <!-- Hero: Blueprint Banner Posture (50-60% height, real 16:10 product frame) -->
+        <section class="hero-banner" id="hero">
+            <div class="container">
+                <div class="hero-banner-grid">
+                    <div class="hero-copy-col">
+                        <h1 class="hero-title">Systems engineered to specification</h1>
+                        <p class="hero-lead">Computer science student in Delhi building edge IoT, Android, and valuation software.</p>
 
-                <!-- Tall Field Above: Interactive Telemetry Console -->
-                <div class="hero-field-top">
-                    <div class="console-panel">
-                        <div class="console-header">
-                            <div class="console-meta-left">
-                                <span class="console-title">Station Delhi</span>
-                                <span class="console-status-live">Live telemetry</span>
+                        <div class="dim-wrap">
+                            <div class="dim-meta">
+                                <span>0 mm dry baseline</span>
+                                <span class="mono-val">GPIO 34 · 12-bit SAR ADC</span>
+                                <span>100 mm critical</span>
                             </div>
-
-                            <!-- Domain Switcher Tabs -->
-                            <div class="console-tabs" role="tablist" aria-label="Telemetry Domains">
-                                <button type="button" class="console-tab active" role="tab" id="tab-btn-esp32" data-domain="esp32" aria-selected="true" aria-controls="panel-esp32">1 esp32 adc</button>
-                                <button type="button" class="console-tab" role="tab" id="tab-btn-media3" data-domain="media3" aria-selected="false" aria-controls="panel-media3">2 media3 audio</button>
-                                <button type="button" class="console-tab" role="tab" id="tab-btn-dcf" data-domain="dcf" aria-selected="false" aria-controls="panel-dcf">3 dcf model</button>
-                            </div>
+                            <div class="dim" aria-hidden="true"></div>
                         </div>
 
-                        <!-- Tabpanel 1: ESP32 ADC Sampling -->
-                        <div class="console-body" role="tabpanel" id="panel-esp32" data-domain="esp32" aria-labelledby="tab-btn-esp32">
-                            <div class="console-metric-row">
+                        <div class="hero-actions">
+                            <a href="#work" class="btn btn--primary">Inspect case studies</a>
+                            <a href="#telemetry" class="btn">Run live telemetry</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual-col">
+                        <div class="fig hero-fig">
+                            <img src="assets/images/smartflood-cover.webp" alt="Smart Flood Alert telemetry dashboard in 16:10 cyanotype" width="1600" height="1000">
+                        </div>
+                        <div class="fig-caption">
+                            <span>Sheet 01: Smart Flood Alert telemetry</span>
+                            <span>16:10 · 1600x1000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Flagship Case Studies (Real 16:10 screenshots + dedicated telemetry links) -->
+        <section class="section" id="work">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Flagship case studies</h2>
+                    <p class="section-subtitle">Each system ships with its own live interactive telemetry console and source repository.</p>
+                </div>
+
+                <div class="case-grid">
+                    <!-- Lead Case Study: Smart Flood Alert -->
+                    <article class="case-entry case-entry--lead">
+                        <div class="fig case-media">
+                            <img src="assets/images/smartflood-cover.webp" alt="Smart Flood Alert ESP32 telemetry interface" width="1600" height="1000" loading="lazy">
+                        </div>
+                        <div class="case-body">
+                            <div class="case-meta-row">
+                                <span>Sheet 01 · Edge IoT</span>
+                                <span>C++ / FastAPI / ESP32</span>
+                            </div>
+                            <h3 class="case-title">Smart Flood Alert</h3>
+                            <p class="case-desc">Water-level sensing node with a 4000 ms moving-median debounce filter and automated WhatsApp emergency dispatch.</p>
+                            <blockquote class="case-quote">&ldquo;Emergency notifications must meet people where they already are, with zero false alarms.&rdquo;</blockquote>
+                            <div class="case-actions">
+                                <a href="smart-flood.html" class="btn btn--primary">Open case and telemetry</a>
+                                <a href="https://github.com/DarsheelShokeen/Smart-Flood-Alert" target="_blank" rel="noopener noreferrer" class="btn">Source repo</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Case Study 2: AlbumCanvas -->
+                    <article class="case-entry">
+                        <div class="fig case-media">
+                            <img src="assets/images/albumcanvas-cover.webp" alt="AlbumCanvas Android Media3 shader screen" width="1600" height="1000" loading="lazy">
+                        </div>
+                        <div class="case-body">
+                            <div class="case-meta-row">
+                                <span>Sheet 02 · Android</span>
+                                <span>Kotlin / Media3 / AGSL</span>
+                            </div>
+                            <h3 class="case-title">AlbumCanvas</h3>
+                            <p class="case-desc">Real-time lock-screen and playback canvas using AndroidX Media3 hooks, Octree palettes, and 8.2 ms shaders.</p>
+                            <blockquote class="case-quote">&ldquo;Interface elements should not fight with user content; the artwork owns the palette.&rdquo;</blockquote>
+                            <div class="case-actions">
+                                <a href="album-canvas.html" class="btn btn--primary">Open case and telemetry</a>
+                                <a href="https://github.com/DarsheelShokeen/AlbumCanvas" target="_blank" rel="noopener noreferrer" class="btn">Source repo</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Case Study 3: Financial Research Platform -->
+                    <article class="case-entry">
+                        <div class="fig case-media">
+                            <img src="assets/images/financial-research-cover.webp" alt="Financial Research two-stage DCF valuation workbench" width="1600" height="1000" loading="lazy">
+                        </div>
+                        <div class="case-body">
+                            <div class="case-meta-row">
+                                <span>Sheet 03 · Finance</span>
+                                <span>Python / FCFF / DCF</span>
+                            </div>
+                            <h3 class="case-title">Financial Research Platform</h3>
+                            <p class="case-desc">Two-stage discounted cash flow workbench with WACC sensitivity tables and Gordon Growth divergence protection.</p>
+                            <blockquote class="case-quote">&ldquo;Valuation is neither pure science nor pure art; sensitivity bands make assumptions explicit.&rdquo;</blockquote>
+                            <div class="case-actions">
+                                <a href="financial-research.html" class="btn btn--primary">Open case and telemetry</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Case Study 4: LessonPlan Maker -->
+                    <article class="case-entry">
+                        <div class="fig case-media">
+                            <img src="assets/images/lessonplan-cover.webp" alt="LessonPlan Maker NEP 2020 5E curriculum generator" width="1600" height="1000" loading="lazy">
+                        </div>
+                        <div class="case-body">
+                            <div class="case-meta-row">
+                                <span>Sheet 04 · EdTech</span>
+                                <span>Python / NCERT / 5E</span>
+                            </div>
+                            <h3 class="case-title">LessonPlan Maker</h3>
+                            <p class="case-desc">Structured NEP 2020 pedagogical planner generating timed 5E inquiry sequences aligned to Bloom taxonomy verbs.</p>
+                            <div class="case-actions">
+                                <a href="lessonplan-maker.html" class="btn btn--primary">Open case and telemetry</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Unified Interactive Telemetry Switchboard -->
+        <section class="section--band blueprint-grid-bg" id="telemetry">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Live telemetry switchboard</h2>
+                    <p class="section-subtitle">Probe all three real-time engineering models directly from the drafting sheet.</p>
+                </div>
+
+                <div class="console-chassis" role="region" aria-label="Live systems telemetry console">
+                    <div class="console-header">
+                        <div class="console-title-group">
+                            <span class="console-title">Station Delhi</span>
+                            <span class="console-status-live">Live stream</span>
+                        </div>
+                        <div class="console-tabs" role="tablist" aria-label="Telemetry domains">
+                            <button type="button" role="tab" id="tab-btn-esp32" class="console-tab" aria-selected="true" aria-controls="panel-esp32">1 esp32 adc</button>
+                            <button type="button" role="tab" id="tab-btn-media3" class="console-tab" aria-selected="false" aria-controls="panel-media3">2 media3 audio</button>
+                            <button type="button" role="tab" id="tab-btn-dcf" class="console-tab" aria-selected="false" aria-controls="panel-dcf">3 dcf model</button>
+                        </div>
+                    </div>
+
+                    <div class="console-body">
+                        <!-- Panel 1: ESP32 ADC & Moving Median Debounce -->
+                        <div id="panel-esp32" class="console-panel" role="tabpanel" aria-labelledby="tab-btn-esp32">
+                            <div class="metrics-grid">
                                 <div class="metric-cell">
                                     <span class="metric-label">Water depth</span>
-                                    <span class="metric-value metric-value--cool"><span id="hero-esp32-depth">24.2</span> <span class="metric-unit">mm</span></span>
+                                    <span id="hero-esp32-depth" class="metric-value">24.2 <span class="metric-unit">mm</span></span>
                                 </div>
                                 <div class="metric-cell">
                                     <span class="metric-label">Raw adc count</span>
-                                    <span class="metric-value metric-value--cool" id="hero-esp32-counts">1420</span>
+                                    <span id="hero-esp32-counts" class="metric-value">2067</span>
                                 </div>
                                 <div class="metric-cell">
                                     <span class="metric-label">Voltage</span>
-                                    <span class="metric-value metric-value--cool"><span id="hero-esp32-volts">1.144</span> <span class="metric-unit">V</span></span>
+                                    <span id="hero-esp32-volts" class="metric-value">1.666 <span class="metric-unit">V</span></span>
                                 </div>
                                 <div class="metric-cell">
                                     <span class="metric-label">Debounce status</span>
-                                    <span class="metric-value metric-value--cool" id="hero-esp32-status">Nominal</span>
+                                    <span id="hero-esp32-status" class="metric-value metric-value--ok">Nominal (&lt; 40mm)</span>
                                 </div>
                             </div>
 
-                            <!-- Debounce Buffer Indicator Strip -->
                             <div>
-                                <span class="metric-label">Debounce buffer:</span>
-                                <div class="buffer-cells-strip" id="debounce-buffer-cells">
-                                    <span class="buffer-cell buffer-cell--ok"></span>
-                                    <span class="buffer-cell buffer-cell--ok"></span>
-                                    <span class="buffer-cell buffer-cell--ok"></span>
-                                    <span class="buffer-cell buffer-cell--ok"></span>
-                                    <span class="buffer-cell buffer-cell--ok"></span>
-                                    <span class="buffer-cell buffer-cell--ok"></span>
-                                    <span class="buffer-cell buffer-cell--ok"></span>
-                                    <span class="buffer-cell buffer-cell--ok"></span>
-                                    <span class="buffer-cell buffer-cell--ok"></span>
-                                    <span class="buffer-cell buffer-cell--ok"></span>
+                                <div class="metric-label">10-sample debounce window (4000 ms)</div>
+                                <div id="debounce-buffer-cells" class="debounce-strip" aria-label="10-sample moving median buffer">
+                                    <span class="buffer-cell buffer-cell--ok"></span><span class="buffer-cell buffer-cell--ok"></span>
+                                    <span class="buffer-cell buffer-cell--ok"></span><span class="buffer-cell buffer-cell--ok"></span>
+                                    <span class="buffer-cell buffer-cell--ok"></span><span class="buffer-cell buffer-cell--ok"></span>
+                                    <span class="buffer-cell buffer-cell--ok"></span><span class="buffer-cell buffer-cell--ok"></span>
+                                    <span class="buffer-cell buffer-cell--ok"></span><span class="buffer-cell buffer-cell--ok"></span>
                                 </div>
                             </div>
 
-                            <!-- Interactive Edge Controls -->
                             <div class="console-controls-row">
                                 <div class="slider-group">
-                                    <span class="slider-label">Depth:</span>
-                                    <input type="range" min="0" max="100" value="24" class="bench-slider" id="hero-depth-slider" aria-label="Simulate liquid depth in mm">
+                                    <label for="hero-depth-slider" class="slider-label">Depth (mm):</label>
+                                    <input type="range" id="hero-depth-slider" class="range-input" min="0" max="100" step="0.5" value="24">
                                 </div>
-                                <button type="button" class="btn btn--subtle btn--small" id="hero-btn-spike">Inject 92mm spike</button>
-                                <button type="button" class="btn btn--cool btn--small" id="hero-btn-flood">Simulate flood</button>
-                            </div>
-
-                            <div class="console-terminal-view" id="hero-terminal" aria-live="polite">
-                                <span class="term-line"><span class="term-stamp">[INIT]</span> GPIO 34 50Hz polling online, 1420 baseline</span>
+                                <div class="nav-actions">
+                                    <button type="button" id="hero-btn-spike" class="btn btn--sm">Inject 92mm spike</button>
+                                    <button type="button" id="hero-btn-flood" class="btn btn--sm">Simulate flood</button>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Tabpanel 2: Media3 Audio Pipeline -->
-                        <div class="console-body" role="tabpanel" id="panel-media3" data-domain="media3" aria-labelledby="tab-btn-media3" hidden>
-                            <div class="console-metric-row">
+                        <!-- Panel 2: Android Media3 & Octree Palette -->
+                        <div id="panel-media3" class="console-panel" role="tabpanel" aria-labelledby="tab-btn-media3" hidden>
+                            <div class="metrics-grid">
                                 <div class="metric-cell">
-                                    <span class="metric-label">Playback state</span>
-                                    <span class="metric-value metric-value--cool">STATE_PLAYING</span>
+                                    <span class="metric-label">Active track</span>
+                                    <span id="media3-track-title" class="metric-value">After Hours</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">Audio buffer</span>
-                                    <span class="metric-value metric-value--cool">200 <span class="metric-unit">ms</span></span>
+                                    <span class="metric-label">Artist</span>
+                                    <span id="media3-track-artist" class="metric-value">The Weeknd</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">AGSL blur</span>
-                                    <span class="metric-value metric-value--cool">6.8 <span class="metric-unit">ms</span></span>
+                                    <span class="metric-label">Audio frame</span>
+                                    <span id="media3-track-format" class="metric-value">FLAC 24-bit</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">LRU heap</span>
-                                    <span class="metric-value metric-value--amber">28.4 <span class="metric-unit">MB</span></span>
+                                    <span class="metric-label">Shader budget</span>
+                                    <span class="metric-value">6.4 <span class="metric-unit">ms</span></span>
                                 </div>
                             </div>
 
-                            <div>
-                                <span class="metric-label">Active MediaSession:</span>
-                                <p style="font-size: var(--text-sm); color: var(--color-ink);">
-                                    <strong id="media3-track-title">After Hours</strong>, <span id="media3-track-artist">The Weeknd</span> (<span id="media3-track-format" style="font-family: var(--font-outlier); font-size: var(--text-xs); color: var(--color-cool);">48.0 kHz PCM</span>)
-                                </p>
+                            <div id="spectrum-visualizer" class="spectrum-visualizer" aria-label="16-band frequency visualizer">
+                                <div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div>
+                                <div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div>
+                                <div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div>
+                                <div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div>
                             </div>
 
-                            <!-- 16-Band Dynamic Spectrum Visualizer -->
-                            <div>
-                                <span class="metric-label">16-band spectrum:</span>
-                                <div class="spectrum-visualizer" id="spectrum-visualizer">
-                                    <span class="spectrum-bar"></span>
-                                    <span class="spectrum-bar"></span>
-                                    <span class="spectrum-bar"></span>
-                                    <span class="spectrum-bar"></span>
-                                    <span class="spectrum-bar"></span>
-                                    <span class="spectrum-bar"></span>
-                                    <span class="spectrum-bar"></span>
-                                    <span class="spectrum-bar"></span>
-                                    <span class="spectrum-bar"></span>
-                                    <span class="spectrum-bar"></span>
-                                    <span class="spectrum-bar"></span>
-                                    <span class="spectrum-bar"></span>
-                                    <span class="spectrum-bar"></span>
-                                    <span class="spectrum-bar"></span>
-                                    <span class="spectrum-bar"></span>
-                                    <span class="spectrum-bar"></span>
-                                </div>
-                            </div>
+                            <div id="media3-swatches" class="palette-swatches" aria-label="Extracted Octree swatches"></div>
 
-                            <div class="swatches-row" id="media3-swatches"></div>
-
-                            <!-- Track Switchers -->
                             <div class="console-controls-row">
-                                <span class="slider-label">Track:</span>
-                                <button type="button" class="btn btn--subtle btn--small track-select-btn active" data-track-index="0" aria-pressed="true">After Hours</button>
-                                <button type="button" class="btn btn--subtle btn--small track-select-btn" data-track-index="1" aria-pressed="false">Random Access Memories</button>
-                                <button type="button" class="btn btn--subtle btn--small track-select-btn" data-track-index="2" aria-pressed="false">Currents</button>
+                                <div class="nav-actions">
+                                    <button type="button" class="btn btn--sm track-select-btn is-active" data-track="0">After Hours</button>
+                                    <button type="button" class="btn btn--sm track-select-btn" data-track="1">RAM</button>
+                                    <button type="button" class="btn btn--sm track-select-btn" data-track="2">Currents</button>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Tabpanel 3: Two-Stage DCF Valuation -->
-                        <div class="console-body" role="tabpanel" id="panel-dcf" data-domain="dcf" aria-labelledby="tab-btn-dcf" hidden>
-                            <div class="console-metric-row">
+                        <!-- Panel 3: Two-Stage DCF Valuation Model -->
+                        <div id="panel-dcf" class="console-panel" role="tabpanel" aria-labelledby="tab-btn-dcf" hidden>
+                            <div class="metrics-grid">
+                                <div class="metric-cell">
+                                    <span class="metric-label">PV explicit (5y)</span>
+                                    <span id="dcf-pv-explicit" class="metric-value">$768.4M</span>
+                                </div>
+                                <div class="metric-cell">
+                                    <span class="metric-label">PV terminal</span>
+                                    <span id="dcf-pv-terminal" class="metric-value">$1.94B</span>
+                                </div>
                                 <div class="metric-cell">
                                     <span class="metric-label">Enterprise value</span>
-                                    <span class="metric-value metric-value--cool" id="dcf-ev-val">$3.65B</span>
+                                    <span id="dcf-ev-val" class="metric-value">$2.71B</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">Intrinsic share price</span>
-                                    <span class="metric-value metric-value--cool" id="dcf-price-val">$137.95</span>
-                                </div>
-                                <div class="metric-cell">
-                                    <span class="metric-label">Market price</span>
-                                    <span class="metric-value">$115.00</span>
-                                </div>
-                                <div class="metric-cell">
-                                    <span class="metric-label">Margin of safety</span>
-                                    <span class="metric-value metric-value--amber" id="dcf-mos-val">+20.0%</span>
+                                    <span class="metric-label">Intrinsic / share</span>
+                                    <span id="dcf-price-val" class="metric-value">$179.40</span>
+                                    <span id="dcf-mos-val" class="metric-unit">+15.0% MoS</span>
                                 </div>
                             </div>
 
-                            <!-- DCF Parameter Sliders -->
                             <div class="console-controls-row">
                                 <div class="slider-group">
-                                    <span class="slider-label">wacc (<span id="dcf-wacc-readout">9.5%</span>):</span>
-                                    <input type="range" min="7.5" max="14.0" step="0.1" value="9.5" class="bench-slider" id="dcf-wacc-slider" aria-label="Adjust WACC">
+                                    <label for="dcf-wacc-slider" class="slider-label">WACC (<span id="dcf-wacc-readout" class="num">9.5%</span>)</label>
+                                    <input type="range" id="dcf-wacc-slider" class="range-input" min="6.0" max="15.0" step="0.1" value="9.5">
                                 </div>
                                 <div class="slider-group">
-                                    <span class="slider-label">terminal (<span id="dcf-gterm-readout">3.0%</span>):</span>
-                                    <input type="range" min="2.0" max="3.5" step="0.1" value="3.0" class="bench-slider" id="dcf-gterm-slider" aria-label="Adjust terminal growth">
+                                    <label for="dcf-gterm-slider" class="slider-label">Terminal g (<span id="dcf-gterm-readout" class="num">2.5%</span>)</label>
+                                    <input type="range" id="dcf-gterm-slider" class="range-input" min="1.0" max="5.0" step="0.1" value="2.5">
                                 </div>
                                 <div class="slider-group">
-                                    <span class="slider-label">cagr (<span id="dcf-cagr-readout">12.0%</span>):</span>
-                                    <input type="range" min="8.0" max="25.0" step="0.5" value="12.0" class="bench-slider" id="dcf-cagr-slider" aria-label="Adjust CAGR">
+                                    <label for="dcf-cagr-slider" class="slider-label">5-year CAGR (<span id="dcf-cagr-readout" class="num">12.0%</span>)</label>
+                                    <input type="range" id="dcf-cagr-slider" class="range-input" min="4.0" max="25.0" step="0.5" value="12.0">
                                 </div>
                             </div>
+                        </div>
 
-                            <div class="project-specs-list">
-                                <div class="spec-item">
-                                    <span class="spec-k">5Y horizon PV</span>
-                                    <span class="spec-v" id="dcf-pv-explicit">$846M</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-k">Terminal PV</span>
-                                    <span class="spec-v" id="dcf-pv-terminal">$2803M</span>
-                                </div>
-                            </div>
+                        <!-- Shared Live Serial Terminal -->
+                        <div id="hero-terminal" class="console-terminal-view" aria-live="polite">
+                            <div>[INIT] GPIO 34 50Hz polling online, 1420 baseline</div>
                         </div>
                     </div>
-                </div>
-
-                <!-- Base-Anchored Headline and Primary Actions -->
-                <div class="hero-base-anchor">
-                    <div class="hero-text-block">
-                        <h1 class="hero-title">Engineering resilient systems and reactive software</h1>
-                        <p class="hero-lead">Computer science student and systems builder in Delhi.</p>
-                    </div>
-                    <div class="hero-action-block">
-                        <a href="#work" class="btn btn--primary">Inspect systems</a>
-                        <a href="#index" class="btn btn--subtle">Audit index</a>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Section 2: Selected Systems Workbench -->
-        <section class="section-block" id="work">
-            <div class="container">
-                <div class="section-head">
-                    <h2 class="section-title">Selected systems</h2>
-                    <p class="section-desc">Production systems engineered from edge firmware to reactive interfaces.</p>
-                </div>
-
-                <div class="projects-index">
-
-                    <!-- Project 1: Smart Flood Alert -->
-                    <article class="project-entry">
-                        <div class="project-visual-col">
-                            <figure class="workbench-figure">
-                                <img src="assets/images/smartflood-cover.webp" alt="Smart Flood Alert hardware probe telemetry dashboard" width="800" height="500" loading="eager">
-                                <figcaption class="workbench-figcaption">
-                                    ESP32 GPIO 34 SAR ADC, 50Hz hardware loop, WhatsApp Cloud API.
-                                </figcaption>
-                            </figure>
-                        </div>
-                        <div class="project-info-col">
-                            <div class="project-header-group">
-                                <span class="project-domain">Embedded IoT, Cloud Telemetry</span>
-                                <h3 class="project-heading">Smart Flood Alert</h3>
-                                <p class="project-summary">IoT flood telemetry with ESP32 edge probes and WhatsApp alerts.</p>
-                            </div>
-                            <blockquote class="workbench-quote">
-                                <p class="workbench-quote-text">“Emergency notifications must meet people where they are: immediately, with zero friction.”</p>
-                            </blockquote>
-                            <div class="project-specs-list">
-                                <div class="spec-item">
-                                    <span class="spec-k">Hardware</span>
-                                    <span class="spec-v">ESP32 NodeMCU, FC-28</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-k">Sampling</span>
-                                    <span class="spec-v">10 Hz, 4000ms debounce</span>
-                                </div>
-                            </div>
-                            <div class="project-links-row">
-                                <a href="smart-flood.html" class="btn btn--primary">Inspect case study</a>
-                                <a href="https://github.com/DarsheelShokeen/Smart-Flood-Alert" target="_blank" rel="noopener noreferrer" class="btn btn--subtle">GitHub repository</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Project 2: AlbumCanvas -->
-                    <article class="project-entry">
-                        <div class="project-visual-col">
-                            <figure class="workbench-figure">
-                                <img src="assets/images/albumcanvas-cover.webp" alt="AlbumCanvas Android interface rendering AGSL blur shader" width="800" height="500" loading="lazy">
-                                <figcaption class="workbench-figcaption">
-                                    Android 12+, MediaSessionManager, 200ms buffer, 120Hz AGSL blur.
-                                </figcaption>
-                            </figure>
-                        </div>
-                        <div class="project-info-col">
-                            <div class="project-header-group">
-                                <span class="project-domain">Android Systems, Media Engine</span>
-                                <h3 class="project-heading">AlbumCanvas</h3>
-                                <p class="project-summary">Android engine hooking MediaSessionManager to render OpenGL shaders.</p>
-                            </div>
-                            <blockquote class="workbench-quote">
-                                <p class="workbench-quote-text">“Interface elements should not fight with user content; they emerge naturally.”</p>
-                            </blockquote>
-                            <div class="project-specs-list">
-                                <div class="spec-item">
-                                    <span class="spec-k">Stack</span>
-                                    <span class="spec-v">Kotlin, Jetpack Compose</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-k">Engine</span>
-                                    <span class="spec-v">AndroidX Media3, AGSL</span>
-                                </div>
-                            </div>
-                            <div class="project-links-row">
-                                <a href="album-canvas.html" class="btn btn--primary">Inspect case study</a>
-                                <a href="https://github.com/DarsheelShokeen/AlbumCanvas" target="_blank" rel="noopener noreferrer" class="btn btn--subtle">GitHub repository</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Project 3: Financial Research Platform -->
-                    <article class="project-entry">
-                        <div class="project-visual-col">
-                            <figure class="workbench-figure">
-                                <img src="assets/images/financial-research-cover.webp" alt="Financial Research Platform two-stage DCF valuation model" width="800" height="500" loading="lazy">
-                                <figcaption class="workbench-figcaption">
-                                    Two-stage FCFF model with explicit 5Y horizon and Gordon terminal value.
-                                </figcaption>
-                            </figure>
-                        </div>
-                        <div class="project-info-col">
-                            <div class="project-header-group">
-                                <span class="project-domain">Quantitative Finance, Valuation</span>
-                                <h3 class="project-heading">Financial Research Platform</h3>
-                                <p class="project-summary">Equity valuation engine calculating multi-stage DCF models and sensitivities.</p>
-                            </div>
-                            <blockquote class="workbench-quote">
-                                <p class="workbench-quote-text">“Valuation is disciplined craft rooted in cash flow reality.”</p>
-                            </blockquote>
-                            <div class="project-specs-list">
-                                <div class="spec-item">
-                                    <span class="spec-k">Model</span>
-                                    <span class="spec-v">Two-Stage FCFF, Gordon TV</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-k">Discount</span>
-                                    <span class="spec-v">Dynamic CAPM WACC</span>
-                                </div>
-                            </div>
-                            <div class="project-links-row">
-                                <a href="financial-research.html" class="btn btn--primary">Inspect model</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Project 4: LessonPlan Maker -->
-                    <article class="project-entry">
-                        <div class="project-visual-col">
-                            <figure class="workbench-figure">
-                                <img src="assets/images/lessonplan-cover.webp" alt="LessonPlan Maker pedagogical curriculum workbench" width="800" height="500" loading="lazy">
-                                <figcaption class="workbench-figcaption">
-                                    NCERT Middle Stage workbench implementing NEP 2020 5E Inquiry Cycle.
-                                </figcaption>
-                            </figure>
-                        </div>
-                        <div class="project-info-col">
-                            <div class="project-header-group">
-                                <span class="project-domain">Educational Platforms, Pedagogy</span>
-                                <h3 class="project-heading">LessonPlan Maker</h3>
-                                <p class="project-summary">Curriculum workbench implementing NEP 2020 5E inquiry pedagogy across middle schools.</p>
-                            </div>
-                            <blockquote class="workbench-quote">
-                                <p class="workbench-quote-text">“Pedagogical inquiry must structure discovery rather than prescribe rote answers.”</p>
-                            </blockquote>
-                            <div class="project-specs-list">
-                                <div class="spec-item">
-                                    <span class="spec-k">Stack</span>
-                                    <span class="spec-v">Python, Flask, Jinja2</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-k">Pedagogy</span>
-                                    <span class="spec-v">NEP 2020 5E Inquiry</span>
-                                </div>
-                            </div>
-                            <div class="project-links-row">
-                                <a href="lessonplan-maker.html" class="btn btn--primary">Inspect case study</a>
-                            </div>
-                        </div>
-                    </article>
-
                 </div>
             </div>
         </section>
 
-        <!-- Section 3: Technical Index (Composition 15 / MS 13) -->
-        <section class="section-block section-block--alt" id="index">
+        <!-- Section 3: Drawing Register / Technical Audit Index -->
+        <section class="section" id="index">
             <div class="container">
-                <div class="section-head">
-                    <h2 class="section-title">Technical index</h2>
-                    <p class="section-desc">Verification records across edge, mobile, and finance.</p>
+                <div class="section-header">
+                    <h2 class="section-title">Drawing register</h2>
+                    <p class="section-subtitle">Complete systems archive sorted by sheet number, stack, and live build link.</p>
                 </div>
 
-                <!-- Category Filters -->
-                <div class="index-filter-strip">
-                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All systems</button>
-                    <button type="button" class="filter-btn" data-filter="iot" aria-pressed="false">Edge IoT</button>
-                    <button type="button" class="filter-btn" data-filter="android" aria-pressed="false">Android systems</button>
-                    <button type="button" class="filter-btn" data-filter="finance" aria-pressed="false">Quantitative finance</button>
-                    <button type="button" class="filter-btn" data-filter="pedagogy" aria-pressed="false">Pedagogy</button>
+                <div class="filter-bar" role="group" aria-label="Filter projects by discipline">
+                    <button type="button" class="filter-tab filter-btn" data-filter="all" aria-pressed="true">All sheets</button>
+                    <button type="button" class="filter-tab filter-btn" data-filter="iot" aria-pressed="false">Edge IoT</button>
+                    <button type="button" class="filter-tab filter-btn" data-filter="android" aria-pressed="false">Android</button>
+                    <button type="button" class="filter-tab filter-btn" data-filter="web" aria-pressed="false">Web and Finance</button>
                 </div>
 
-                <!-- Audit Table on 1px Rule Spine -->
                 <div class="audit-table-wrap">
-                    <table class="audit-table" aria-label="Technical Verification Audit Table">
+                    <table class="audit-table">
                         <thead>
                             <tr>
-                                <th scope="col">Identifier</th>
-                                <th scope="col">System</th>
-                                <th scope="col">Stack</th>
-                                <th scope="col">Telemetry</th>
-                                <th scope="col">State</th>
-                                <th scope="col">Link</th>
+                                <th>Sheet</th>
+                                <th>System</th>
+                                <th>Stack</th>
+                                <th>Constraint solved</th>
+                                <th>Verification</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr class="index-table-row" data-category="iot">
-                                <td class="audit-id">NODE-01 / v2.4</td>
+                            <tr class="audit-row index-table-row" data-category="iot">
+                                <td class="num">01</td>
                                 <td class="audit-name">Smart Flood Alert</td>
-                                <td>ESP32, C++</td>
-                                <td class="audit-telemetry">SAR ADC34 @ 50Hz</td>
-                                <td><span class="status-chip status-chip--ok">Nominal</span></td>
-                                <td><a href="smart-flood.html" class="footer-link">Inspect</a></td>
+                                <td>C++ / FastAPI / ESP32</td>
+                                <td>4000 ms moving-median debounce suppresses ADC spikes</td>
+                                <td><a href="smart-flood.html" class="audit-link">Case and console</a></td>
                             </tr>
-                            <tr class="index-table-row" data-category="android">
-                                <td class="audit-id">SVC-02 / v1.9</td>
+                            <tr class="audit-row index-table-row" data-category="android">
+                                <td class="num">02</td>
                                 <td class="audit-name">AlbumCanvas</td>
-                                <td>Kotlin, Media3</td>
-                                <td class="audit-telemetry">&lt;8.2ms AGSL, 32MB</td>
-                                <td><span class="status-chip status-chip--cool">Active</span></td>
-                                <td><a href="album-canvas.html" class="footer-link">Inspect</a></td>
+                                <td>Kotlin / Media3 / AGSL</td>
+                                <td>32 MB LRU bitmap cache and 8.2 ms shader render budget</td>
+                                <td><a href="album-canvas.html" class="audit-link">Case and console</a></td>
                             </tr>
-                            <tr class="index-table-row" data-category="finance">
-                                <td class="audit-id">MOD-03 / v2.1</td>
-                                <td class="audit-name">Financial Research</td>
-                                <td>Two-Stage FCFF</td>
-                                <td class="audit-telemetry">+20.0% MoS ($137.95)</td>
-                                <td><span class="status-chip status-chip--amber">Evaluated</span></td>
-                                <td><a href="financial-research.html" class="footer-link">Inspect</a></td>
+                            <tr class="audit-row index-table-row" data-category="web">
+                                <td class="num">03</td>
+                                <td class="audit-name">Financial Research Platform</td>
+                                <td>Python / FCFF / DCF</td>
+                                <td>Gordon Growth divergence guard when WACC &le; terminal growth</td>
+                                <td><a href="financial-research.html" class="audit-link">Case and console</a></td>
                             </tr>
-                            <tr class="index-table-row" data-category="pedagogy">
-                                <td class="audit-id">NCERT-04 / v1.2</td>
+                            <tr class="audit-row index-table-row" data-category="web">
+                                <td class="num">04</td>
                                 <td class="audit-name">LessonPlan Maker</td>
-                                <td>JS, Flask</td>
-                                <td class="audit-telemetry">NEP 2020 5E</td>
-                                <td><span class="status-chip status-chip--ok">Verified</span></td>
-                                <td><a href="lessonplan-maker.html" class="footer-link">Inspect</a></td>
+                                <td>Python / NCERT / 5E</td>
+                                <td>NEP 2020 5E phase timing and Bloom taxonomy validation</td>
+                                <td><a href="lessonplan-maker.html" class="audit-link">Case and console</a></td>
+                            </tr>
+                            <tr class="audit-row index-table-row" data-category="web">
+                                <td class="num">05</td>
+                                <td class="audit-name">Portfolio Telemetry Engine</td>
+                                <td>Html, OKLCH CSS, JavaScript</td>
+                                <td>GPU scaleY transforms with zero layout-shift instrumentation</td>
+                                <td><a href="projects.html" class="audit-link">Full archive</a></td>
                             </tr>
                         </tbody>
                     </table>
@@ -480,62 +400,66 @@
             </div>
         </section>
 
-        <!-- Section 4: Technical Disciplines -->
-        <section class="section-block" id="architecture">
+        <!-- Section 4: Conversational FAQ (Technical Recruiter Architecture Q&A) -->
+        <section class="section--band" id="architecture">
             <div class="container">
-                <div class="section-head">
-                    <h2 class="section-title">Technical disciplines</h2>
-                    <p class="section-desc">Software engineering across hardware, mobile, and web.</p>
+                <div class="section-header">
+                    <h2 class="section-title">Engineering decisions</h2>
+                    <p class="section-subtitle">Direct answers to the trade-offs behind each shipped system.</p>
                 </div>
 
-                <div class="caps-grid">
-                    <div class="cap-card">
-                        <h3 class="cap-title">Embedded systems</h3>
-                        <p class="cap-body">ESP32 firmware, ADC calibration, FastAPI.</p>
-                    </div>
+                <div class="faq-list">
+                    <article class="faq-row">
+                        <h3 class="faq-question">Why use a 10-sample moving median instead of an exponential moving average on the ESP32?</h3>
+                        <div class="faq-answer">
+                            <p>Ultrasonic and capacitive water probes experience single-sample electrical spikes above 90 mm. An EMA still pulls the average upward and triggers false WhatsApp alerts, whereas a 10-sample median discards isolated spikes completely.</p>
+                            <span class="faq-proof">Proof: 50 Hz loop, 4000 ms window, 0 false positives under spike test</span>
+                        </div>
+                    </article>
 
-                    <div class="cap-card">
-                        <h3 class="cap-title">Android systems</h3>
-                        <p class="cap-body">Kotlin, Media3 playback, AGSL shaders.</p>
-                    </div>
+                    <article class="faq-row">
+                        <h3 class="faq-question">How does AlbumCanvas stay smooth on mid-range Android devices without OOM crashes?</h3>
+                        <div class="faq-answer">
+                            <p>Album art bitmaps are downsampled on decode and capped inside a strict 32 MB LRU cache before Octree quantization extracts the 6-color palette for the AGSL shader.</p>
+                            <span class="faq-proof">Proof: 200 ms Media3 buffer, 32 MB ceiling, under 8.2 ms shader frame</span>
+                        </div>
+                    </article>
 
-                    <div class="cap-card">
-                        <h3 class="cap-title">Web platforms</h3>
-                        <p class="cap-body">TypeScript, Python, mathematical valuation.</p>
-                    </div>
+                    <article class="faq-row">
+                        <h3 class="faq-question">What prevents the two-stage DCF model from returning absurd valuations?</h3>
+                        <div class="faq-answer">
+                            <p>The terminal value denominator (WACC minus perpetual growth) explodes as the two rates converge. The engine enforces a hard mathematical guard whenever WACC is less than or equal to terminal growth.</p>
+                            <span class="faq-proof">Proof: 5-year discrete FCFF, Gordon Growth guard, interactive sensitivity</span>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Section 5: Profile & Identity -->
-        <section class="section-block section-block--alt" id="about">
-            <div class="container about-grid">
-                <div class="about-content-col">
-                    <h2 class="section-title">About Darsheel Shokeen</h2>
-                    <p class="hero-lead">Computer science student in Delhi building software for edge telemetry and reactive interfaces.</p>
-                    <div class="project-specs-list">
-                        <div class="spec-item">
-                            <span class="spec-k">Academic standing</span>
-                            <span class="spec-v">CS Undergraduate</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-k">Location</span>
-                            <span class="spec-v">Delhi, India</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-k">Languages</span>
-                            <span class="spec-v">Kotlin, Python, C++, TS</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-k">Philosophy</span>
-                            <span class="spec-v">Measure, build cleanly, test</span>
-                        </div>
-                    </div>
+        <!-- Section 5: Candidate Profile & Contact Close -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Candidate profile</h2>
+                    <p class="section-subtitle">Computer Science undergraduate in Delhi, available for software engineering internships and entry-level roles.</p>
                 </div>
 
-                <div class="about-visual-col">
-                    <div class="avatar-frame">
-                        <img src="assets/images/darsheel-avatar.gif" alt="Darsheel Shokeen profile signature" width="220" height="220" loading="lazy">
+                <div class="case-hero-grid" id="contact">
+                    <div class="case-hero-main">
+                        <p class="case-desc">I design and build full-stack web tools, Android system utilities, and ESP32 hardware telemetry pipelines. Every project on this sheet runs real code you can inspect directly in the browser or clone from GitHub.</p>
+                        <div class="hero-actions">
+                            <a href="mailto:darsheelshokeen@gmail.com" class="btn btn--primary">darsheelshokeen@gmail.com</a>
+                            <a href="contact.html" class="btn">Open contact sheet</a>
+                        </div>
+                    </div>
+
+                    <div class="case-hero-aside">
+                        <div class="spec-sheet">
+                            <div class="spec-row"><span class="spec-k">Location</span><span class="spec-v">Delhi, India</span></div>
+                            <div class="spec-row"><span class="spec-k">Role target</span><span class="spec-v">SWE / Systems Intern</span></div>
+                            <div class="spec-row"><span class="spec-k">Primary languages</span><span class="spec-v">Python, Kotlin, C++, JS</span></div>
+                            <div class="spec-row"><span class="spec-k">GitHub</span><span class="spec-v"><a href="https://github.com/DarsheelShokeen" target="_blank" rel="noopener noreferrer" class="audit-link">DarsheelShokeen</a></span></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -543,15 +467,33 @@
 
     </main>
 
-    <!-- Footer: Direct contact & System notes -->
-    <footer class="site-footer" id="contact">
+    <!-- Footer: Index Columns on Blueprint Sheet -->
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-lead-col">
-                    <span class="footer-brand-title">Darsheel Shokeen</span>
-                    <p class="footer-tagline">Building resilient systems.</p>
+                <div class="footer-brand">
+                    <span class="nav-brand">Darsheel Shokeen</span>
+                    <p class="case-desc">Computer Science student and systems builder in Delhi.</p>
                 </div>
-                <div class="footer-links-col">
+
+                <div class="footer-col">
+                    <span class="footer-col-title">Case studies</span>
+                    <a href="smart-flood.html" class="footer-link">Smart Flood Alert</a>
+                    <a href="album-canvas.html" class="footer-link">AlbumCanvas</a>
+                    <a href="financial-research.html" class="footer-link">Financial Research</a>
+                    <a href="lessonplan-maker.html" class="footer-link">LessonPlan Maker</a>
+                </div>
+
+                <div class="footer-col">
+                    <span class="footer-col-title">Pages</span>
+                    <a href="index.html" class="footer-link">Home</a>
+                    <a href="projects.html" class="footer-link">Projects</a>
+                    <a href="now.html" class="footer-link">Now</a>
+                    <a href="journal.html" class="footer-link">Journal</a>
+                    <a href="contact.html" class="footer-link">Contact</a>
+                </div>
+
+                <div class="footer-col footer-col--wide">
                     <span class="footer-col-title">Direct contact</span>
                     <a href="mailto:darsheelshokeen@gmail.com" class="footer-link">darsheelshokeen@gmail.com</a>
                     <a href="https://github.com/DarsheelShokeen" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Profile</a>
@@ -566,7 +508,6 @@
         </div>
     </footer>
 
-    <!-- Interactive Telemetry Engine Runtime -->
     <script src="main.js"></script>
 </body>
 </html>

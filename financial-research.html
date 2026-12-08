@@ -6,201 +6,186 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Financial Research: Case Study, Darsheel Shokeen</title>
-    <meta name="description" content="Case study on Financial Research Platform: Quantitative valuation engine with discounted cash flow models and dynamic WACC calculations.">
-    <link rel="canonical" href="https://darsheelshokeen.xo.je/financial-research.html">
-
-    <!-- Fonts: Host Grotesk & Atkinson Hyperlegible Mono (Hallmark Console Theme) -->
+    <title>Financial Research Platform, Case Study | Darsheel Shokeen</title>
+    <meta name="description" content="Financial Research Platform case study with interactive two-stage FCFF and DCF sensitivity telemetry console.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-    <!-- Stylesheets: Hallmark Tokens, Base and Production System -->
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="base.css">
-    <link rel="stylesheet" href="styles.css?v=7.0">
-
+    <link rel="stylesheet" href="styles.css?v=14.0">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="shortcut icon" href="favicon.ico">
 </head>
 <body>
 
-    <!-- Site Navigation: Slab layout, edge-aligned -->
     <header class="site-nav" id="top-nav">
-        <div class="container nav-container">
+        <div class="nav-container">
             <a href="index.html" class="nav-brand">
                 <span>Darsheel Shokeen</span>
-                <span class="nav-brand-code">sys.dev</span>
+                <span class="nav-brand-code">sheet.03</span>
             </a>
-            <nav aria-label="Main Navigation">
+            <nav aria-label="Primary Navigation">
                 <ul class="nav-menu">
-                    <li><a href="index.html#work" class="nav-link">Work</a></li>
-                    <li><a href="index.html#telemetry" class="nav-link">Telemetry</a></li>
-                    <li><a href="index.html#architecture" class="nav-link">Architecture</a></li>
-                    <li><a href="index.html#about" class="nav-link">About</a></li>
-                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                    <li><a href="index.html#work" class="nav-link active">Case studies</a></li>
+                    <li><a href="smart-flood.html" class="nav-link">Smart Flood</a></li>
+                    <li><a href="album-canvas.html" class="nav-link">AlbumCanvas</a></li>
+                    <li><a href="lessonplan-maker.html" class="nav-link">LessonPlan</a></li>
+                    <li><a href="projects.html" class="nav-link">Register</a></li>
                 </ul>
             </nav>
             <div class="nav-actions">
-                <a href="#sandbox" class="btn btn--primary">Try valuation sandbox</a>
+                <a href="index.html#telemetry" class="btn btn--primary btn--sm">Main switchboard</a>
             </div>
         </div>
     </header>
 
-    <!-- Case Study Hero -->
-    <section class="case-hero">
-        <div class="container">
-            <a href="index.html#work" class="case-back-link">Back to selected systems</a>
-            <h1 class="case-title">Financial Research: Valuation engine</h1>
-            <p class="case-lead">Quantitative equity valuation platform computing multi-stage discounted cash flow models.</p>
-
-            <div class="case-cover-showcase">
-                <img src="assets/images/financial-research-cover.webp" alt="Financial Research Platform interface" width="1600" height="1000" loading="eager">
-            </div>
-
-            <div class="case-meta-grid">
-                <div class="case-meta-item">
-                    <span class="case-meta-label">Role</span>
-                    <span class="case-meta-val">Quantitative Software Developer</span>
-                </div>
-                <div class="case-meta-item">
-                    <span class="case-meta-label">Core technologies</span>
-                    <span class="case-meta-val">TypeScript, React, Recharts</span>
-                </div>
-                <div class="case-meta-item">
-                    <span class="case-meta-label">Status</span>
-                    <span class="case-meta-val">Operational and open source</span>
-                </div>
-                <div class="case-meta-item">
-                    <span class="case-meta-label">Models</span>
-                    <span class="case-meta-val">Multi stage DCF, WACC</span>
+    <main id="main-content">
+        <section class="case-hero">
+            <div class="container">
+                <div class="case-hero-grid">
+                    <div class="case-hero-main">
+                        <h1>Financial Research Platform</h1>
+                        <p class="hero-lead">Two-stage discounted cash flow modeling engine with WACC sensitivity controls and Gordon Growth divergence protection.</p>
+                        <div class="hero-actions">
+                            <a href="#telemetry" class="btn btn--primary">Probe DCF console</a>
+                            <a href="lessonplan-maker.html" class="btn">Next: LessonPlan</a>
+                        </div>
+                    </div>
+                    <div class="case-hero-aside">
+                        <div class="spec-sheet">
+                            <div class="spec-row"><span class="spec-k">Sheet</span><span class="spec-v">03 / Finance</span></div>
+                            <div class="spec-row"><span class="spec-k">Model</span><span class="spec-v">Two-Stage FCFF</span></div>
+                            <div class="spec-row"><span class="spec-k">Explicit Horizon</span><span class="spec-v">5 Years</span></div>
+                            <div class="spec-row"><span class="spec-k">Guardrail</span><span class="spec-v">WACC &gt; g_term</span></div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Case Content Body -->
-    <main class="container">
-        <div class="case-layout-grid">
-            <article class="case-article">
-                <!-- Section 1: Overview -->
-                <section id="introduction">
-                    <h2>1. Platform overview</h2>
-                    <p>
-                        The Financial Research Platform implements fundamental equity valuation models, allowing analysts and investors to stress-test growth rates, weighted average cost of capital (WACC), and terminal multiples.
-                    </p>
-                    <p>
-                        Rather than relying on static analyst consensus, the engine dynamically recalibrates intrinsic share value across 10-year projected cash flow schedules.
-                    </p>
-                </section>
+        <!-- Dedicated Interactive DCF Valuation Telemetry Console -->
+        <section class="section--band blueprint-grid-bg" id="telemetry">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">DCF valuation sensitivity console</h2>
+                    <p class="section-subtitle">Adjust WACC, perpetual growth, and 5-year FCF CAGR to recompute Enterprise Value and Intrinsic Share Price.</p>
+                </div>
 
-                <!-- Section 2: Interactive Sandbox -->
-                <section id="sandbox">
-                    <h2>2. Interactive DCF sandbox</h2>
-                    <p>
-                        Adjust valuation parameters below to see real-time recalculation of present values and implied enterprise value.
-                    </p>
-
-                    <div class="bench-controls-card" style="margin-block: var(--space-lg);">
-                        <div class="bench-control-item">
-                            <div class="bench-label-row">
-                                <span>Initial free cash flow ($M)</span>
-                                <span id="fcf-val">$100M</span>
-                            </div>
-                            <input type="range" min="10" max="500" value="100" class="bench-slider" id="fcf-slider" aria-label="Initial Free Cash Flow">
+                <div class="console-chassis" role="region" aria-label="Financial Research DCF telemetry console">
+                    <div class="console-header">
+                        <div class="console-title-group">
+                            <span class="console-title">FCFF Valuation Engine</span>
+                            <span class="console-status-live">Base FCF: $158.0M</span>
                         </div>
+                        <span class="mono-val">Gordon Growth Terminal</span>
+                    </div>
 
-                        <div class="bench-control-item">
-                            <div class="bench-label-row">
-                                <span>Discount rate (WACC)</span>
-                                <span id="wacc-val">8.8%</span>
+                    <div class="console-body">
+                        <div id="panel-dcf" class="console-panel">
+                            <div class="metrics-grid">
+                                <div class="metric-cell">
+                                    <span class="metric-label">PV explicit (5y)</span>
+                                    <span id="dcf-pv-explicit" class="metric-value">$768.4M</span>
+                                </div>
+                                <div class="metric-cell">
+                                    <span class="metric-label">PV terminal</span>
+                                    <span id="dcf-pv-terminal" class="metric-value">$1.94B</span>
+                                </div>
+                                <div class="metric-cell">
+                                    <span class="metric-label">Enterprise value</span>
+                                    <span id="dcf-ev-val" class="metric-value">$2.71B</span>
+                                </div>
+                                <div class="metric-cell">
+                                    <span class="metric-label">Intrinsic / share</span>
+                                    <span id="dcf-price-val" class="metric-value">$179.40</span>
+                                    <span id="dcf-mos-val" class="metric-unit">+15.0% MoS</span>
+                                </div>
                             </div>
-                            <input type="range" min="5" max="18" step="0.1" value="8.8" class="bench-slider" id="wacc-slider" aria-label="Discount rate percentage">
-                        </div>
 
-                        <div class="bench-control-item">
-                            <div class="bench-label-row">
-                                <span>Terminal growth rate</span>
-                                <span id="growth-val">2.5%</span>
+                            <div class="console-controls-row">
+                                <div class="slider-group">
+                                    <label for="dcf-wacc-slider" class="slider-label">WACC (<span id="dcf-wacc-readout" class="num">9.5%</span>)</label>
+                                    <input type="range" id="dcf-wacc-slider" class="range-input" min="6.0" max="15.0" step="0.1" value="9.5">
+                                </div>
+                                <div class="slider-group">
+                                    <label for="dcf-gterm-slider" class="slider-label">Terminal g (<span id="dcf-gterm-readout" class="num">2.5%</span>)</label>
+                                    <input type="range" id="dcf-gterm-slider" class="range-input" min="1.0" max="10.0" step="0.1" value="2.5">
+                                </div>
+                                <div class="slider-group">
+                                    <label for="dcf-cagr-slider" class="slider-label">5-year CAGR (<span id="dcf-cagr-readout" class="num">12.0%</span>)</label>
+                                    <input type="range" id="dcf-cagr-slider" class="range-input" min="4.0" max="25.0" step="0.5" value="12.0">
+                                </div>
                             </div>
-                            <input type="range" min="1" max="5" step="0.1" value="2.5" class="bench-slider" id="growth-slider" aria-label="Terminal growth rate percentage">
-                        </div>
 
-                        <div class="project-specs-list" style="margin-top: var(--space-md); border-bottom: none;">
-                            <div class="spec-item">
-                                <span class="spec-k">10 Year PV cash flows</span>
-                                <span class="spec-v" id="pv-sum-val">$982M</span>
-                            </div>
-                            <div class="spec-item">
-                                <span class="spec-k">Terminal value</span>
-                                <span class="spec-v" id="tv-val">$1,842M</span>
-                            </div>
-                            <div class="spec-item">
-                                <span class="spec-k">Implied enterprise value</span>
-                                <span class="spec-v" id="ev-val" style="color: var(--color-accent); font-weight: 500;">$2,824M</span>
+                            <div id="hero-terminal" class="console-terminal-view" aria-live="polite">
+                                <div>[INIT] Two-stage FCFF model ready · Base FCF $158.0M</div>
                             </div>
                         </div>
                     </div>
-                </section>
-
-                <!-- Section 3: Architecture -->
-                <section id="architecture">
-                    <h2>3. Mathematical implementation</h2>
-                    <p>
-                        The engine models discrete 10-year cash flow projections using geometric expansion, discounting each period to period zero via the standard compound factor.
-                    </p>
-                    <p>
-                        Terminal value is calculated using the Gordon Growth Model based on normalized steady-state assumptions.
-                    </p>
-                </section>
-            </article>
-
-            <!-- Table of Contents Sidebar -->
-            <aside class="case-sidebar-toc">
-                <span class="toc-title">Table of contents</span>
-                <ul class="toc-links">
-                    <li><a href="#introduction" class="toc-link">1. Platform overview</a></li>
-                    <li><a href="#sandbox" class="toc-link">2. Interactive DCF sandbox</a></li>
-                    <li><a href="#architecture" class="toc-link">3. Mathematical implementation</a></li>
-                </ul>
-
-                <div style="padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); margin-top: var(--space-xs);">
-                    <span class="toc-title" style="display: block; margin-bottom: var(--space-xs);">Related systems</span>
-                    <ul class="toc-links">
-                        <li><a href="smart-flood.html" class="toc-link">Smart Flood Alert case study</a></li>
-                        <li><a href="album-canvas.html" class="toc-link">AlbumCanvas Android case study</a></li>
-                        <li><a href="lessonplan-maker.html" class="toc-link">LessonPlan Maker case study</a></li>
-                    </ul>
                 </div>
-            </aside>
-        </div>
+            </div>
+        </section>
+
+        <!-- Real 16:10 Screenshot + Architecture -->
+        <section class="section">
+            <div class="container">
+                <div class="article-grid">
+                    <div class="article-col-main">
+                        <div class="fig case-media">
+                            <img src="assets/images/financial-research-cover.webp" alt="Financial Research Platform 16:10 screen capture" width="1600" height="1000">
+                        </div>
+
+                        <div>
+                            <h2 class="article-section-title">1. Explicit forecast and terminal discipline</h2>
+                            <p>The engine projects 5 discrete years of unlevered free cash flow discounted at WACC before computing perpetual terminal value. If WACC drops below or equals terminal growth, the engine halts and flags Gordon Growth divergence.</p>
+                        </div>
+
+                        <div>
+                            <h2 class="article-section-title">2. Margin of safety sensitivity</h2>
+                            <p>Intrinsic equity value per share is continuously benchmarked against a reference market price so analysts can inspect downside protection across discount rates.</p>
+                        </div>
+                    </div>
+
+                    <aside class="article-col-side">
+                        <div class="spec-sheet">
+                            <div class="spec-row"><span class="spec-k">Base FCF</span><span class="spec-v">$158.0M</span></div>
+                            <div class="spec-row"><span class="spec-k">WACC Range</span><span class="spec-v">6.0% to 15.0%</span></div>
+                            <div class="spec-row"><span class="spec-k">Terminal g</span><span class="spec-v">1.0% to 10.0%</span></div>
+                        </div>
+                        <blockquote class="case-quote">&ldquo;Valuation is neither pure science nor pure art; sensitivity bands make assumptions explicit.&rdquo;</blockquote>
+                        <a href="lessonplan-maker.html" class="btn">Next: LessonPlan Maker</a>
+                    </aside>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Footer: Index Columns -->
-    <footer class="site-footer" id="contact">
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-lead-col">
-                    <span class="footer-brand-title">Darsheel Shokeen</span>
-                    <p class="footer-tagline">Building systems with precision. Open for software engineering opportunities.</p>
+                <div class="footer-brand">
+                    <span class="nav-brand">Darsheel Shokeen</span>
+                    <p class="case-desc">Computer Science student and systems builder in Delhi.</p>
                 </div>
-                <div class="footer-links-col">
+                <div class="footer-col">
+                    <span class="footer-col-title">Case studies</span>
+                    <a href="smart-flood.html" class="footer-link">Smart Flood Alert</a>
+                    <a href="album-canvas.html" class="footer-link">AlbumCanvas</a>
+                    <a href="financial-research.html" class="footer-link">Financial Research</a>
+                    <a href="lessonplan-maker.html" class="footer-link">LessonPlan Maker</a>
+                </div>
+                <div class="footer-col">
+                    <span class="footer-col-title">Pages</span>
+                    <a href="index.html" class="footer-link">Home</a>
+                    <a href="projects.html" class="footer-link">Projects</a>
+                    <a href="contact.html" class="footer-link">Contact</a>
+                </div>
+                <div class="footer-col footer-col--wide">
                     <span class="footer-col-title">Direct contact</span>
                     <a href="mailto:darsheelshokeen@gmail.com" class="footer-link">darsheelshokeen@gmail.com</a>
                     <a href="https://github.com/DarsheelShokeen" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Profile</a>
-                    <a href="https://www.linkedin.com/in/darsheel-shokeen-523833302" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn Profile</a>
-                </div>
-                <div class="footer-links-col">
-                    <span class="footer-col-title">Navigation</span>
-                    <a href="index.html#work" class="footer-link">Selected Work</a>
-                    <a href="index.html#telemetry" class="footer-link">Telemetry Bench</a>
-                    <a href="index.html#architecture" class="footer-link">Architecture</a>
-                    <a href="index.html#about" class="footer-link">About Profile</a>
                 </div>
             </div>
-
             <div class="footer-bottom">
                 <span>&copy; 2026 Darsheel Shokeen</span>
                 <span>Delhi, India</span>
@@ -208,55 +193,6 @@
         </div>
     </footer>
 
-    <!-- Interactive DCF Engine Script -->
-    <script>
-    (function() {
-        const fcfSlider = document.getElementById('fcf-slider');
-        const waccSlider = document.getElementById('wacc-slider');
-        const growthSlider = document.getElementById('growth-slider');
-
-        const fcfVal = document.getElementById('fcf-val');
-        const waccVal = document.getElementById('wacc-val');
-        const growthVal = document.getElementById('growth-val');
-
-        const pvSumVal = document.getElementById('pv-sum-val');
-        const tvVal = document.getElementById('tv-val');
-        const evVal = document.getElementById('ev-val');
-
-        function recalculate() {
-            if (!fcfSlider || !waccSlider || !growthSlider) return;
-            const fcf = parseFloat(fcfSlider.value);
-            const wacc = parseFloat(waccSlider.value) / 100;
-            const g = parseFloat(growthSlider.value) / 100;
-
-            if (fcfVal) fcfVal.textContent = '$' + fcf + 'M';
-            if (waccVal) waccVal.textContent = (wacc * 100).toFixed(1) + '%';
-            if (growthVal) growthVal.textContent = (g * 100).toFixed(1) + '%';
-
-            let pvSum = 0;
-            let currentFcf = fcf;
-            const baseGrowth = 0.08; // 8% initial growth
-
-            for (let i = 1; i <= 10; i++) {
-                currentFcf *= (1 + baseGrowth);
-                pvSum += currentFcf / Math.pow(1 + wacc, i);
-            }
-
-            const terminalFcf = currentFcf * (1 + g);
-            const terminalValue = (wacc > g) ? (terminalFcf / (wacc - g)) : 0;
-            const discountedTv = terminalValue / Math.pow(1 + wacc, 10);
-            const enterpriseValue = pvSum + discountedTv;
-
-            if (pvSumVal) pvSumVal.textContent = '$' + Math.round(pvSum).toLocaleString() + 'M';
-            if (tvVal) tvVal.textContent = '$' + Math.round(discountedTv).toLocaleString() + 'M';
-            if (evVal) evVal.textContent = '$' + Math.round(enterpriseValue).toLocaleString() + 'M';
-        }
-
-        if (fcfSlider) fcfSlider.addEventListener('input', recalculate);
-        if (waccSlider) waccSlider.addEventListener('input', recalculate);
-        if (growthSlider) growthSlider.addEventListener('input', recalculate);
-        recalculate();
-    })();
-    </script>
+    <script src="main.js"></script>
 </body>
 </html>
