@@ -239,7 +239,8 @@ h3 {
   font-size: var(--text-xs);
 }
 
-.btn.is-active {
+.btn.is-active,
+.btn.active {
   background: var(--color-ink);
   color: var(--color-accent-ink);
   border-color: var(--color-ink);
@@ -1079,6 +1080,15 @@ h3 {
 }
 
 @media (max-width: 40rem) {
+  .nav-container {
+    padding: var(--space-xs) var(--space-md);
+    gap: var(--space-sm);
+  }
+
+  .nav-brand-code {
+    display: none;
+  }
+
   .metrics-grid {
     grid-template-columns: minmax(0, 1fr);
   }

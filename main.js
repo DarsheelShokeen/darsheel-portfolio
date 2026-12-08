@@ -628,7 +628,7 @@
     const trackBtns = document.querySelectorAll('.track-select-btn');
     trackBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const trackIdx = parseInt(btn.getAttribute('data-track-index'), 10);
+        const trackIdx = parseInt(btn.getAttribute('data-track-index') || btn.getAttribute('data-track'), 10);
         if (!isNaN(trackIdx)) switchTrack(trackIdx);
       });
     });
