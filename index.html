@@ -10,15 +10,15 @@
     <meta name="description" content="Portfolio of Darsheel Shokeen: Computer Science student in Delhi. Edge IoT, Android Media3, EdTech, and valuation modeling.">
     <link rel="canonical" href="https://darsheelshokeen.xo.je/">
 
-    <!-- Typography: Chakra Petch, IBM Plex Sans, IBM Plex Mono (Blueprint Theme) -->
+    <!-- Typography: Funnel Display & Funnel Sans (Refract Theme) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500&family=Funnel+Sans:wght@400;500&display=swap" rel="stylesheet">
 
-    <!-- Stylesheets: Blueprint Tokens, Base and Production System -->
+    <!-- Stylesheets: Refract Tokens, Base and Production System -->
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="base.css">
-    <link rel="stylesheet" href="styles.css?v=14.0">
+    <link rel="stylesheet" href="styles.css?v=15.0">
 
     <!-- Favicon Suite -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -28,7 +28,7 @@
 </head>
 <body>
 
-    <!-- Site Navigation: Square floating keylined rail -->
+    <!-- Site Navigation: Edge-aligned -->
     <header class="site-nav" id="top-nav">
         <div class="nav-container">
             <a href="#hero" class="nav-brand">
@@ -38,11 +38,10 @@
 
             <nav aria-label="Primary Navigation">
                 <ul class="nav-menu">
-                    <li><a href="#work" class="nav-link active">Case studies</a></li>
+                    <li><a href="#work" class="nav-link active">Carousel</a></li>
+                    <li><a href="#about" class="nav-link">Location</a></li>
                     <li><a href="#telemetry" class="nav-link">Telemetry</a></li>
-                    <li><a href="#index" class="nav-link">Register</a></li>
-                    <li><a href="#architecture" class="nav-link">Decisions</a></li>
-                    <li><a href="#about" class="nav-link">Profile</a></li>
+                    <li><a href="#architecture" class="nav-link">Register</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
             </nav>
@@ -55,140 +54,160 @@
 
     <main id="main-content">
 
-        <!-- Hero: Blueprint Banner Posture (50-60% height, real 16:10 product frame) -->
-        <section class="hero-banner" id="hero">
+        <!-- 1. Hero: Refract Index Posture with Live Animated Water Caustics -->
+        <section class="hero-refract" id="hero">
+            <canvas id="caustic-canvas" class="caustic-canvas" aria-hidden="true"></canvas>
+
             <div class="container">
-                <div class="hero-banner-grid">
-                    <div class="hero-copy-col">
-                        <h1 class="hero-title">Systems engineered to specification</h1>
+                <div class="hero-refract-grid">
+                    <div class="hero-copy-col reveal is-visible">
+                        <h1 class="hero-title">Resilient systems and reactive software</h1>
                         <p class="hero-lead">Computer science student in Delhi building edge IoT, Android, and valuation software.</p>
-
-                        <div class="dim-wrap">
-                            <div class="dim-meta">
-                                <span>0 mm dry baseline</span>
-                                <span class="mono-val">GPIO 34 · 12-bit SAR ADC</span>
-                                <span>100 mm critical</span>
-                            </div>
-                            <div class="dim" aria-hidden="true"></div>
-                        </div>
-
                         <div class="hero-actions">
-                            <a href="#work" class="btn btn--primary">Inspect case studies</a>
-                            <a href="#telemetry" class="btn">Run live telemetry</a>
+                            <a href="#work" class="btn btn--primary">Swipe case studies</a>
+                            <a href="#telemetry" class="btn">Run telemetry</a>
+                            <button type="button" id="caustic-toggle" class="btn btn--sm" aria-pressed="false">Pause light</button>
                         </div>
                     </div>
 
-                    <div class="hero-visual-col">
-                        <div class="fig hero-fig">
-                            <img src="assets/images/smartflood-cover.webp" alt="Smart Flood Alert telemetry dashboard in 16:10 cyanotype" width="1600" height="1000">
+                    <div class="hero-index-panel clear-panel clear-panel--cast reveal is-visible" aria-label="Quick project index">
+                        <div class="hero-index-head">
+                            <span>Case study consoles</span>
+                            <span>4 shipped</span>
                         </div>
-                        <div class="fig-caption">
-                            <span>Sheet 01: Smart Flood Alert telemetry</span>
-                            <span>16:10 · 1600x1000</span>
-                        </div>
+                        <a href="smart-flood.html" class="hero-index-row">
+                            <span class="hero-index-name">Smart Flood Alert</span>
+                            <span class="hero-index-meta">Edge IoT</span>
+                        </a>
+                        <a href="album-canvas.html" class="hero-index-row">
+                            <span class="hero-index-name">AlbumCanvas</span>
+                            <span class="hero-index-meta">Media3 shaders</span>
+                        </a>
+                        <a href="financial-research.html" class="hero-index-row">
+                            <span class="hero-index-name">Financial Research</span>
+                            <span class="hero-index-meta">DCF valuation</span>
+                        </a>
+                        <a href="lessonplan-maker.html" class="hero-index-row">
+                            <span class="hero-index-name">LessonPlan Maker</span>
+                            <span class="hero-index-meta">5E inquiry</span>
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Section 1: Flagship Case Studies (Real 16:10 screenshots + dedicated telemetry links) -->
+        <!-- 2. Swipeable Project Carousel (Horizontal Snap Rail + Drag/Button Swiping) -->
         <section class="section" id="work">
             <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Flagship case studies</h2>
-                    <p class="section-subtitle">Each system ships with its own live interactive telemetry console and source repository.</p>
+                <div class="section-header reveal">
+                    <div>
+                        <h2 class="section-title">Swipe through case studies</h2>
+                        <p class="section-subtitle">Drag, swipe, or step through each 16:10 system capture and open its dedicated telemetry console.</p>
+                    </div>
+                    <div class="carousel-controls">
+                        <button type="button" id="carousel-prev" class="btn btn--sm" aria-label="Previous project">Prev</button>
+                        <span id="carousel-counter" class="carousel-counter">01 / 04</span>
+                        <button type="button" id="carousel-next" class="btn btn--sm" aria-label="Next project">Next</button>
+                    </div>
                 </div>
+            </div>
 
-                <div class="case-grid">
-                    <!-- Lead Case Study: Smart Flood Alert -->
-                    <article class="case-entry case-entry--lead">
-                        <div class="fig case-media">
-                            <img src="assets/images/smartflood-cover.webp" alt="Smart Flood Alert ESP32 telemetry interface" width="1600" height="1000" loading="lazy">
+            <div id="project-carousel" class="carousel-track" tabindex="0" aria-label="Swipeable case study carousel">
+                <article class="carousel-slide clear-panel">
+                    <div class="fig slide-media">
+                        <img src="assets/images/smartflood-cover.webp" alt="Smart Flood Alert ESP32 telemetry dashboard" width="1600" height="1000">
+                    </div>
+                    <div class="slide-body">
+                        <h3 class="slide-title">Smart Flood Alert</h3>
+                        <p class="slide-desc">ESP32 GPIO 34 sensing with a 4000 ms moving-median filter and FastAPI WhatsApp alerts.</p>
+                        <span class="slide-tag">Sheet 01, Edge IoT</span>
+                        <div class="hero-actions">
+                            <a href="smart-flood.html" class="btn btn--primary btn--sm">Open telemetry</a>
+                            <a href="https://github.com/DarsheelShokeen/Smart-Flood-Alert" target="_blank" rel="noopener noreferrer" class="btn btn--sm">GitHub</a>
                         </div>
-                        <div class="case-body">
-                            <div class="case-meta-row">
-                                <span>Sheet 01 · Edge IoT</span>
-                                <span>C++ / FastAPI / ESP32</span>
-                            </div>
-                            <h3 class="case-title">Smart Flood Alert</h3>
-                            <p class="case-desc">Water-level sensing node with a 4000 ms moving-median debounce filter and automated WhatsApp emergency dispatch.</p>
-                            <blockquote class="case-quote">&ldquo;Emergency notifications must meet people where they already are, with zero false alarms.&rdquo;</blockquote>
-                            <div class="case-actions">
-                                <a href="smart-flood.html" class="btn btn--primary">Open case and telemetry</a>
-                                <a href="https://github.com/DarsheelShokeen/Smart-Flood-Alert" target="_blank" rel="noopener noreferrer" class="btn">Source repo</a>
-                            </div>
-                        </div>
-                    </article>
+                    </div>
+                </article>
 
-                    <!-- Case Study 2: AlbumCanvas -->
-                    <article class="case-entry">
-                        <div class="fig case-media">
-                            <img src="assets/images/albumcanvas-cover.webp" alt="AlbumCanvas Android Media3 shader screen" width="1600" height="1000" loading="lazy">
+                <article class="carousel-slide clear-panel">
+                    <div class="fig slide-media">
+                        <img src="assets/images/albumcanvas-cover.webp" alt="AlbumCanvas Android Media3 screen capture" width="1600" height="1000" loading="lazy">
+                    </div>
+                    <div class="slide-body">
+                        <h3 class="slide-title">AlbumCanvas</h3>
+                        <p class="slide-desc">MediaSession playback canvas using 16-bin Octree palettes and 8.2 ms AGSL shaders.</p>
+                        <span class="slide-tag">Sheet 02, Android</span>
+                        <div class="hero-actions">
+                            <a href="album-canvas.html" class="btn btn--primary btn--sm">Open telemetry</a>
+                            <a href="https://github.com/DarsheelShokeen/AlbumCanvas" target="_blank" rel="noopener noreferrer" class="btn btn--sm">GitHub</a>
                         </div>
-                        <div class="case-body">
-                            <div class="case-meta-row">
-                                <span>Sheet 02 · Android</span>
-                                <span>Kotlin / Media3 / AGSL</span>
-                            </div>
-                            <h3 class="case-title">AlbumCanvas</h3>
-                            <p class="case-desc">Real-time lock-screen and playback canvas using AndroidX Media3 hooks, Octree palettes, and 8.2 ms shaders.</p>
-                            <blockquote class="case-quote">&ldquo;Interface elements should not fight with user content; the artwork owns the palette.&rdquo;</blockquote>
-                            <div class="case-actions">
-                                <a href="album-canvas.html" class="btn btn--primary">Open case and telemetry</a>
-                                <a href="https://github.com/DarsheelShokeen/AlbumCanvas" target="_blank" rel="noopener noreferrer" class="btn">Source repo</a>
-                            </div>
-                        </div>
-                    </article>
+                    </div>
+                </article>
 
-                    <!-- Case Study 3: Financial Research Platform -->
-                    <article class="case-entry">
-                        <div class="fig case-media">
-                            <img src="assets/images/financial-research-cover.webp" alt="Financial Research two-stage DCF valuation workbench" width="1600" height="1000" loading="lazy">
+                <article class="carousel-slide clear-panel">
+                    <div class="fig slide-media">
+                        <img src="assets/images/financial-research-cover.webp" alt="Financial Research Platform DCF screen capture" width="1600" height="1000" loading="lazy">
+                    </div>
+                    <div class="slide-body">
+                        <h3 class="slide-title">Financial Research</h3>
+                        <p class="slide-desc">Two-stage FCFF discounted cash flow engine with Gordon Growth divergence protection.</p>
+                        <span class="slide-tag">Sheet 03, Finance</span>
+                        <div class="hero-actions">
+                            <a href="financial-research.html" class="btn btn--primary btn--sm">Open telemetry</a>
                         </div>
-                        <div class="case-body">
-                            <div class="case-meta-row">
-                                <span>Sheet 03 · Finance</span>
-                                <span>Python / FCFF / DCF</span>
-                            </div>
-                            <h3 class="case-title">Financial Research Platform</h3>
-                            <p class="case-desc">Two-stage discounted cash flow workbench with WACC sensitivity tables and Gordon Growth divergence protection.</p>
-                            <blockquote class="case-quote">&ldquo;Valuation is neither pure science nor pure art; sensitivity bands make assumptions explicit.&rdquo;</blockquote>
-                            <div class="case-actions">
-                                <a href="financial-research.html" class="btn btn--primary">Open case and telemetry</a>
-                            </div>
-                        </div>
-                    </article>
+                    </div>
+                </article>
 
-                    <!-- Case Study 4: LessonPlan Maker -->
-                    <article class="case-entry">
-                        <div class="fig case-media">
-                            <img src="assets/images/lessonplan-cover.webp" alt="LessonPlan Maker NEP 2020 5E curriculum generator" width="1600" height="1000" loading="lazy">
+                <article class="carousel-slide clear-panel">
+                    <div class="fig slide-media">
+                        <img src="assets/images/lessonplan-cover.webp" alt="LessonPlan Maker 5E screen capture" width="1600" height="1000" loading="lazy">
+                    </div>
+                    <div class="slide-body">
+                        <h3 class="slide-title">LessonPlan Maker</h3>
+                        <p class="slide-desc">NEP 2020 structured 5E inquiry generator aligned to Bloom taxonomy verbs.</p>
+                        <span class="slide-tag">Sheet 04, EdTech</span>
+                        <div class="hero-actions">
+                            <a href="lessonplan-maker.html" class="btn btn--primary btn--sm">Open telemetry</a>
                         </div>
-                        <div class="case-body">
-                            <div class="case-meta-row">
-                                <span>Sheet 04 · EdTech</span>
-                                <span>Python / NCERT / 5E</span>
-                            </div>
-                            <h3 class="case-title">LessonPlan Maker</h3>
-                            <p class="case-desc">Structured NEP 2020 pedagogical planner generating timed 5E inquiry sequences aligned to Bloom taxonomy verbs.</p>
-                            <div class="case-actions">
-                                <a href="lessonplan-maker.html" class="btn btn--primary">Open case and telemetry</a>
-                            </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="carousel-dots" role="tablist" aria-label="Carousel slides">
+                <button type="button" class="carousel-dot" aria-label="Slide 1" aria-selected="true"></button>
+                <button type="button" class="carousel-dot" aria-label="Slide 2" aria-selected="false"></button>
+                <button type="button" class="carousel-dot" aria-label="Slide 3" aria-selected="false"></button>
+                <button type="button" class="carousel-dot" aria-label="Slide 4" aria-selected="false"></button>
+            </div>
+        </section>
+
+        <!-- 3. Where It Is (Figure in Sun — Delhi, India) -->
+        <section class="section--band" id="about">
+            <div class="container">
+                <div class="sun-figure-grid reveal">
+                    <div class="sun-figure-big">Delhi, India</div>
+                    <div class="sun-figure-meta">
+                        <h2 class="section-title">Available for SWE internships</h2>
+                        <p class="section-subtitle">Computer Science undergraduate building embedded telemetry, Kotlin media tools, and Python financial software.</p>
+                        <div class="hero-actions">
+                            <a href="https://github.com/DarsheelShokeen" target="_blank" rel="noopener noreferrer" class="btn btn--primary">GitHub Profile</a>
+                            <a href="https://www.linkedin.com/in/darsheel-shokeen-523833302" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn Profile</a>
                         </div>
-                    </article>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Section 2: Unified Interactive Telemetry Switchboard -->
-        <section class="section--band blueprint-grid-bg" id="telemetry">
+        <!-- 4. Interactive Telemetry Switchboard -->
+        <section class="section" id="telemetry">
             <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Live telemetry switchboard</h2>
-                    <p class="section-subtitle">Probe all three real-time engineering models directly from the drafting sheet.</p>
+                <div class="section-header reveal">
+                    <div>
+                        <h2 class="section-title">Live telemetry switchboard</h2>
+                        <p class="section-subtitle">Test ESP32 debounce filtering, Media3 Octree palettes, or DCF sensitivity directly.</p>
+                    </div>
                 </div>
 
-                <div class="console-chassis" role="region" aria-label="Live systems telemetry console">
+                <div class="console-chassis clear-panel clear-panel--cast reveal" role="region" aria-label="Live systems telemetry console">
                     <div class="console-header">
                         <div class="console-title-group">
                             <span class="console-title">Station Delhi</span>
@@ -202,7 +221,6 @@
                     </div>
 
                     <div class="console-body">
-                        <!-- Panel 1: ESP32 ADC & Moving Median Debounce -->
                         <div id="panel-esp32" class="console-panel" role="tabpanel" aria-labelledby="tab-btn-esp32">
                             <div class="metrics-grid">
                                 <div class="metric-cell">
@@ -246,7 +264,6 @@
                             </div>
                         </div>
 
-                        <!-- Panel 2: Android Media3 & Octree Palette -->
                         <div id="panel-media3" class="console-panel" role="tabpanel" aria-labelledby="tab-btn-media3" hidden>
                             <div class="metrics-grid">
                                 <div class="metric-cell">
@@ -285,7 +302,6 @@
                             </div>
                         </div>
 
-                        <!-- Panel 3: Two-Stage DCF Valuation Model -->
                         <div id="panel-dcf" class="console-panel" role="tabpanel" aria-labelledby="tab-btn-dcf" hidden>
                             <div class="metrics-grid">
                                 <div class="metric-cell">
@@ -323,7 +339,6 @@
                             </div>
                         </div>
 
-                        <!-- Shared Live Serial Terminal -->
                         <div id="hero-terminal" class="console-terminal-view" aria-live="polite">
                             <div>[INIT] GPIO 34 50Hz polling online, 1420 baseline</div>
                         </div>
@@ -332,67 +347,62 @@
             </div>
         </section>
 
-        <!-- Section 3: Drawing Register / Technical Audit Index -->
-        <section class="section" id="index">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Drawing register</h2>
-                    <p class="section-subtitle">Complete systems archive sorted by sheet number, stack, and live build link.</p>
+        <!-- 5. Systems Register -->
+        <section class="section--band" id="architecture">
+            <div class="container" id="index">
+                <div class="section-header reveal">
+                    <div>
+                        <h2 class="section-title">Systems register</h2>
+                        <p class="section-subtitle">Filter by discipline to jump to any case study and its interactive console.</p>
+                    </div>
                 </div>
 
                 <div class="filter-bar" role="group" aria-label="Filter projects by discipline">
-                    <button type="button" class="filter-tab filter-btn" data-filter="all" aria-pressed="true">All sheets</button>
+                    <button type="button" class="filter-tab filter-btn" data-filter="all" aria-pressed="true">All systems</button>
                     <button type="button" class="filter-tab filter-btn" data-filter="iot" aria-pressed="false">Edge IoT</button>
                     <button type="button" class="filter-tab filter-btn" data-filter="android" aria-pressed="false">Android</button>
                     <button type="button" class="filter-tab filter-btn" data-filter="web" aria-pressed="false">Web and Finance</button>
                 </div>
 
-                <div class="audit-table-wrap">
+                <div class="audit-table-wrap clear-panel">
                     <table class="audit-table">
                         <thead>
                             <tr>
-                                <th>Sheet</th>
+                                <th>No.</th>
                                 <th>System</th>
                                 <th>Stack</th>
                                 <th>Constraint solved</th>
-                                <th>Verification</th>
+                                <th>Console</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr class="audit-row index-table-row" data-category="iot">
+                            <tr class="index-table-row" data-category="iot">
                                 <td class="num">01</td>
                                 <td class="audit-name">Smart Flood Alert</td>
                                 <td>C++ / FastAPI / ESP32</td>
                                 <td>4000 ms moving-median debounce suppresses ADC spikes</td>
-                                <td><a href="smart-flood.html" class="audit-link">Case and console</a></td>
+                                <td><a href="smart-flood.html" class="audit-link">Open console</a></td>
                             </tr>
-                            <tr class="audit-row index-table-row" data-category="android">
+                            <tr class="index-table-row" data-category="android">
                                 <td class="num">02</td>
                                 <td class="audit-name">AlbumCanvas</td>
                                 <td>Kotlin / Media3 / AGSL</td>
-                                <td>32 MB LRU bitmap cache and 8.2 ms shader render budget</td>
-                                <td><a href="album-canvas.html" class="audit-link">Case and console</a></td>
+                                <td>32 MB LRU bitmap cache and 8.2 ms shader budget</td>
+                                <td><a href="album-canvas.html" class="audit-link">Open console</a></td>
                             </tr>
-                            <tr class="audit-row index-table-row" data-category="web">
+                            <tr class="index-table-row" data-category="web">
                                 <td class="num">03</td>
                                 <td class="audit-name">Financial Research Platform</td>
                                 <td>Python / FCFF / DCF</td>
                                 <td>Gordon Growth divergence guard when WACC &le; terminal growth</td>
-                                <td><a href="financial-research.html" class="audit-link">Case and console</a></td>
+                                <td><a href="financial-research.html" class="audit-link">Open console</a></td>
                             </tr>
-                            <tr class="audit-row index-table-row" data-category="web">
+                            <tr class="index-table-row" data-category="web">
                                 <td class="num">04</td>
                                 <td class="audit-name">LessonPlan Maker</td>
                                 <td>Python / NCERT / 5E</td>
                                 <td>NEP 2020 5E phase timing and Bloom taxonomy validation</td>
-                                <td><a href="lessonplan-maker.html" class="audit-link">Case and console</a></td>
-                            </tr>
-                            <tr class="audit-row index-table-row" data-category="web">
-                                <td class="num">05</td>
-                                <td class="audit-name">Portfolio Telemetry Engine</td>
-                                <td>Html, OKLCH CSS, JavaScript</td>
-                                <td>GPU scaleY transforms with zero layout-shift instrumentation</td>
-                                <td><a href="projects.html" class="audit-link">Full archive</a></td>
+                                <td><a href="lessonplan-maker.html" class="audit-link">Open console</a></td>
                             </tr>
                         </tbody>
                     </table>
@@ -400,110 +410,30 @@
             </div>
         </section>
 
-        <!-- Section 4: Conversational FAQ (Technical Recruiter Architecture Q&A) -->
-        <section class="section--band" id="architecture">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Engineering decisions</h2>
-                    <p class="section-subtitle">Direct answers to the trade-offs behind each shipped system.</p>
-                </div>
-
-                <div class="faq-list">
-                    <article class="faq-row">
-                        <h3 class="faq-question">Why use a 10-sample moving median instead of an exponential moving average on the ESP32?</h3>
-                        <div class="faq-answer">
-                            <p>Ultrasonic and capacitive water probes experience single-sample electrical spikes above 90 mm. An EMA still pulls the average upward and triggers false WhatsApp alerts, whereas a 10-sample median discards isolated spikes completely.</p>
-                            <span class="faq-proof">Proof: 50 Hz loop, 4000 ms window, 0 false positives under spike test</span>
-                        </div>
-                    </article>
-
-                    <article class="faq-row">
-                        <h3 class="faq-question">How does AlbumCanvas stay smooth on mid-range Android devices without OOM crashes?</h3>
-                        <div class="faq-answer">
-                            <p>Album art bitmaps are downsampled on decode and capped inside a strict 32 MB LRU cache before Octree quantization extracts the 6-color palette for the AGSL shader.</p>
-                            <span class="faq-proof">Proof: 200 ms Media3 buffer, 32 MB ceiling, under 8.2 ms shader frame</span>
-                        </div>
-                    </article>
-
-                    <article class="faq-row">
-                        <h3 class="faq-question">What prevents the two-stage DCF model from returning absurd valuations?</h3>
-                        <div class="faq-answer">
-                            <p>The terminal value denominator (WACC minus perpetual growth) explodes as the two rates converge. The engine enforces a hard mathematical guard whenever WACC is less than or equal to terminal growth.</p>
-                            <span class="faq-proof">Proof: 5-year discrete FCFF, Gordon Growth guard, interactive sensitivity</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 5: Candidate Profile & Contact Close -->
-        <section class="section" id="about">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Candidate profile</h2>
-                    <p class="section-subtitle">Computer Science undergraduate in Delhi, available for software engineering internships and entry-level roles.</p>
-                </div>
-
-                <div class="case-hero-grid" id="contact">
-                    <div class="case-hero-main">
-                        <p class="case-desc">I design and build full-stack web tools, Android system utilities, and ESP32 hardware telemetry pipelines. Every project on this sheet runs real code you can inspect directly in the browser or clone from GitHub.</p>
-                        <div class="hero-actions">
-                            <a href="mailto:darsheelshokeen@gmail.com" class="btn btn--primary">darsheelshokeen@gmail.com</a>
-                            <a href="contact.html" class="btn">Open contact sheet</a>
-                        </div>
-                    </div>
-
-                    <div class="case-hero-aside">
-                        <div class="spec-sheet">
-                            <div class="spec-row"><span class="spec-k">Location</span><span class="spec-v">Delhi, India</span></div>
-                            <div class="spec-row"><span class="spec-k">Role target</span><span class="spec-v">SWE / Systems Intern</span></div>
-                            <div class="spec-row"><span class="spec-k">Primary languages</span><span class="spec-v">Python, Kotlin, C++, JS</span></div>
-                            <div class="spec-row"><span class="spec-k">GitHub</span><span class="spec-v"><a href="https://github.com/DarsheelShokeen" target="_blank" rel="noopener noreferrer" class="audit-link">DarsheelShokeen</a></span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
     </main>
 
-    <!-- Footer: Index Columns on Blueprint Sheet -->
-    <footer class="site-footer">
+    <!-- 6. Statement Footer -->
+    <footer class="site-footer" id="contact">
         <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <span class="nav-brand">Darsheel Shokeen</span>
-                    <p class="case-desc">Computer Science student and systems builder in Delhi.</p>
-                </div>
-
-                <div class="footer-col">
-                    <span class="footer-col-title">Case studies</span>
-                    <a href="smart-flood.html" class="footer-link">Smart Flood Alert</a>
-                    <a href="album-canvas.html" class="footer-link">AlbumCanvas</a>
-                    <a href="financial-research.html" class="footer-link">Financial Research</a>
-                    <a href="lessonplan-maker.html" class="footer-link">LessonPlan Maker</a>
-                </div>
-
-                <div class="footer-col">
-                    <span class="footer-col-title">Pages</span>
-                    <a href="index.html" class="footer-link">Home</a>
-                    <a href="projects.html" class="footer-link">Projects</a>
-                    <a href="now.html" class="footer-link">Now</a>
-                    <a href="journal.html" class="footer-link">Journal</a>
-                    <a href="contact.html" class="footer-link">Contact</a>
-                </div>
-
-                <div class="footer-col footer-col--wide">
-                    <span class="footer-col-title">Direct contact</span>
-                    <a href="mailto:darsheelshokeen@gmail.com" class="footer-link">darsheelshokeen@gmail.com</a>
-                    <a href="https://github.com/DarsheelShokeen" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Profile</a>
-                    <a href="https://www.linkedin.com/in/darsheel-shokeen-523833302" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn Profile</a>
+            <div class="footer-statement reveal">
+                <h2 class="footer-statement-title">Ready to build and ship with your engineering team.</h2>
+                <div class="footer-statement-actions">
+                    <a href="mailto:darsheelshokeen@gmail.com" class="btn btn--primary">darsheelshokeen@gmail.com</a>
+                    <a href="contact.html" class="footer-link">Open contact page</a>
                 </div>
             </div>
 
             <div class="footer-bottom">
+                <div class="footer-links-inline">
+                    <a href="index.html" class="footer-link">Home</a>
+                    <a href="#index" class="footer-link">Register</a>
+                    <a href="smart-flood.html" class="footer-link">Smart Flood</a>
+                    <a href="album-canvas.html" class="footer-link">AlbumCanvas</a>
+                    <a href="financial-research.html" class="footer-link">Financial Research</a>
+                    <a href="lessonplan-maker.html" class="footer-link">LessonPlan</a>
+                    <a href="projects.html" class="footer-link">Projects</a>
+                </div>
                 <span>&copy; 2026 Darsheel Shokeen</span>
-                <span>Delhi, India</span>
             </div>
         </div>
     </footer>

@@ -10,10 +10,10 @@
     <meta name="description" content="Smart Flood Alert case study with interactive ESP32 ADC and moving-median debounce telemetry console.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500&family=Funnel+Sans:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="base.css">
-    <link rel="stylesheet" href="styles.css?v=14.0">
+    <link rel="stylesheet" href="styles.css?v=15.0">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
@@ -52,7 +52,7 @@
                         </div>
                     </div>
                     <div class="case-hero-aside">
-                        <div class="spec-sheet">
+                        <div class="spec-sheet clear-panel">
                             <div class="spec-row"><span class="spec-k">Sheet</span><span class="spec-v">01 / Edge IoT</span></div>
                             <div class="spec-row"><span class="spec-k">MCU / Pin</span><span class="spec-v">ESP32 GPIO 34</span></div>
                             <div class="spec-row"><span class="spec-k">ADC Resolution</span><span class="spec-v">12-bit SAR (0-4095)</span></div>
@@ -72,7 +72,7 @@
                     <p class="section-subtitle">Drag the depth probe or inject a transient 92 mm spike to verify moving-median suppression.</p>
                 </div>
 
-                <div class="console-chassis" role="region" aria-label="Smart Flood Alert ESP32 telemetry console">
+                <div class="console-chassis clear-panel clear-panel--cast" role="region" aria-label="Smart Flood Alert ESP32 telemetry console">
                     <div class="console-header">
                         <div class="console-title-group">
                             <span class="console-title">Node ESP32-WROOM-32</span>
@@ -154,7 +154,7 @@
                     </div>
 
                     <aside class="article-col-side">
-                        <div class="spec-sheet">
+                        <div class="spec-sheet clear-panel">
                             <div class="spec-row"><span class="spec-k">Nominal</span><span class="spec-v">&lt; 40 mm</span></div>
                             <div class="spec-row"><span class="spec-k">Warning</span><span class="spec-v">40 to 69.9 mm</span></div>
                             <div class="spec-row"><span class="spec-k">Critical</span><span class="spec-v">&ge; 70 mm</span></div>
