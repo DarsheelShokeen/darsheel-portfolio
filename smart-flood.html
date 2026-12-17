@@ -83,27 +83,32 @@
 
                     <div class="console-body">
                         <div id="panel-esp32" class="console-panel">
+                            <p class="telemetry-explainer"><strong>How it works:</strong> Simulates a street-drain water sensor. Slide the water level up, or click <em>Test glitch spike</em>—the 10-reading filter ignores single-second electrical glitches so it never sends false flood alerts.</p>
                             <div class="metrics-grid">
                                 <div class="metric-cell">
-                                    <span class="metric-label">Water depth</span>
+                                    <span class="metric-label">Water level</span>
                                     <span id="hero-esp32-depth" class="metric-value">24.2 <span class="metric-unit">mm</span></span>
+                                    <span class="metric-hint">Safe below 40 mm</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">Raw adc count</span>
+                                    <span class="metric-label">Raw sensor number</span>
                                     <span id="hero-esp32-counts" class="metric-value">2067</span>
+                                    <span class="metric-hint">0 to 4095 chip scale</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">Voltage</span>
+                                    <span class="metric-label">Signal voltage</span>
                                     <span id="hero-esp32-volts" class="metric-value">1.666 <span class="metric-unit">V</span></span>
+                                    <span class="metric-hint">0 to 3.3 V wire signal</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">Debounce status</span>
-                                    <span id="hero-esp32-status" class="metric-value metric-value--ok">Nominal (&lt; 40mm)</span>
+                                    <span class="metric-label">Alert status</span>
+                                    <span id="hero-esp32-status" class="metric-value metric-value--ok">Safe (below 40 mm)</span>
+                                    <span class="metric-hint">Triggers WhatsApp at 70+ mm</span>
                                 </div>
                             </div>
 
                             <div>
-                                <div class="metric-label">10-sample sliding median buffer</div>
+                                <div class="metric-label">Last 10 sensor readings (ignores single glitches)</div>
                                 <div id="debounce-buffer-cells" class="debounce-strip" aria-label="10-sample moving median buffer">
                                     <span class="buffer-cell buffer-cell--ok"></span><span class="buffer-cell buffer-cell--ok"></span>
                                     <span class="buffer-cell buffer-cell--ok"></span><span class="buffer-cell buffer-cell--ok"></span>
@@ -115,17 +120,17 @@
 
                             <div class="console-controls-row">
                                 <div class="slider-group">
-                                    <label for="hero-depth-slider" class="slider-label">Probe depth (mm):</label>
+                                    <label for="hero-depth-slider" class="slider-label">Water level (mm):</label>
                                     <input type="range" id="hero-depth-slider" class="range-input" min="0" max="100" step="0.5" value="24">
                                 </div>
                                 <div class="nav-actions">
-                                    <button type="button" id="hero-btn-spike" class="btn btn--sm">Inject 92mm spike</button>
-                                    <button type="button" id="hero-btn-flood" class="btn btn--sm">Simulate flood</button>
+                                    <button type="button" id="hero-btn-spike" class="btn btn--sm">Test glitch spike (+92mm)</button>
+                                    <button type="button" id="hero-btn-flood" class="btn btn--sm">Test real flood</button>
                                 </div>
                             </div>
 
                             <div id="hero-terminal" class="console-terminal-view" aria-live="polite">
-                                <div>[INIT] GPIO 34 50Hz polling online, 1420 baseline</div>
+                                <div>[READY] Street water sensor online. Watching readings 50 times per second.</div>
                             </div>
                         </div>
                     </div>

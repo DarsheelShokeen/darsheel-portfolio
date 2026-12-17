@@ -178,17 +178,17 @@
     // Filtered depth via 10-sample moving median
     const medianDepth = calculateMedian(telemetryState.esp32.debounceSamples);
 
-    let stateText = 'Nominal (< 40mm)';
+    let stateText = 'Safe (below 40 mm)';
     let stateClass = 'metric-value--cool';
     let queueText = '0 alerts queued';
 
     if (medianDepth >= 70) {
-      stateText = 'Critical Alert (> 70mm)';
+      stateText = 'Danger — Alert Sent!';
       stateClass = 'metric-value--amber';
       queueText = 'WhatsApp alert broadcast active';
       telemetryState.esp32.status = 'CRITICAL';
     } else if (medianDepth >= 40) {
-      stateText = 'Warning (40 - 70mm)';
+      stateText = 'Watch (40 to 70 mm)';
       stateClass = 'metric-value--amber';
       queueText = '1 municipal advisory queued';
       telemetryState.esp32.status = 'WARNING';
@@ -259,8 +259,8 @@
     // Injects a single extreme spike (92mm) to demonstrate 10-sample moving median filter rejection
     appendTerminalLog(
       'hero-terminal',
-      'esp32/adc34',
-      'NOISE SPIKE: Single sample 92.4mm (ADC 3940) ingested on GPIO 34',
+      'sensor',
+      'Glitch test: 1 fake 92.4 mm spike arrived. Checking last 10 readings...',
       'actor'
     );
 
@@ -277,8 +277,8 @@
 
       appendTerminalLog(
         'hero-terminal',
-        'fastapi/filter',
-        'DEBOUNCE FILTER: 10-sample moving median window discarded transient spike. Status preserved: NOMINAL.',
+        'filter',
+        'Ignored! 9 out of 10 readings are still safe (~24 mm), so no false flood alert was sent.',
         'ok'
       );
     }, 400);
@@ -287,8 +287,8 @@
   function triggerEmergencyInundation() {
     appendTerminalLog(
       'hero-terminal',
-      'esp32/adc34',
-      'CRITICAL: Water level sustained above 75.0mm for 10 consecutive readings.',
+      'sensor',
+      'Real flood test: Water stayed above 75 mm for 10 readings in a row.',
       'actor'
     );
 
@@ -299,8 +299,8 @@
     setTimeout(() => {
       appendTerminalLog(
         'hero-terminal',
-        'whatsapp/cloud-api',
-        'DISPATCH BROADCAST: Meta WhatsApp Cloud API webhooks sent to registered residents (GPS: 28.7041 N, 77.1025 E).',
+        'alert',
+        'WhatsApp emergency alert sent to local residents (Delhi node).',
         'ok'
       );
     }, 300);
@@ -463,8 +463,10 @@
     if (priceElem) priceElem.textContent = `$${telemetryState.dcf.intrinsicValuePerShare}`;
 
     if (mosElem) {
-      const sign = telemetryState.dcf.marginOfSafetyPct >= 0 ? '+' : '';
-      mosElem.textContent = `${sign}${telemetryState.dcf.marginOfSafetyPct}%`;
+      const mos = telemetryState.dcf.marginOfSafetyPct;
+      const sign = mos >= 0 ? '+' : '';
+      const label = mos >= 0 ? 'Undervalued' : 'Overvalued';
+      mosElem.textContent = `${sign}${mos}% (${label})`;
     }
 
     if (statusElem) {

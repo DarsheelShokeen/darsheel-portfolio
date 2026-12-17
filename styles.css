@@ -686,6 +686,22 @@ h3 {
 .console-panel { display: flex; flex-direction: column; gap: var(--space-lg); }
 .console-panel[hidden] { display: none; }
 
+.telemetry-explainer {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(122, 86, 69, 0.16);
+  border-left: 3px solid var(--color-taupe);
+  border-radius: 0 var(--radius-inner) var(--radius-inner) 0;
+  font-size: var(--text-sm);
+  color: var(--color-linen);
+  line-height: 1.5;
+}
+
+.metric-hint {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

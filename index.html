@@ -246,39 +246,44 @@
                 <div class="console-chassis reveal" role="region" aria-label="Live systems telemetry console">
                     <div class="console-header">
                         <div class="console-title-group">
-                            <span class="console-title">Station Delhi</span>
-                            <span class="console-status-live">Live stream</span>
+                            <span class="console-title">Live Interactive Lab</span>
+                            <span class="console-status-live">Try it yourself</span>
                         </div>
                         <div class="console-tabs" role="tablist" aria-label="Telemetry domains">
-                            <button type="button" role="tab" id="tab-btn-esp32" class="console-tab" aria-selected="true" aria-controls="panel-esp32">1 esp32 adc</button>
-                            <button type="button" role="tab" id="tab-btn-media3" class="console-tab" aria-selected="false" aria-controls="panel-media3">2 media3 audio</button>
-                            <button type="button" role="tab" id="tab-btn-dcf" class="console-tab" aria-selected="false" aria-controls="panel-dcf">3 dcf model</button>
+                            <button type="button" role="tab" id="tab-btn-esp32" class="console-tab" aria-selected="true" aria-controls="panel-esp32">1. Flood Sensor</button>
+                            <button type="button" role="tab" id="tab-btn-media3" class="console-tab" aria-selected="false" aria-controls="panel-media3">2. Music Visuals</button>
+                            <button type="button" role="tab" id="tab-btn-dcf" class="console-tab" aria-selected="false" aria-controls="panel-dcf">3. Stock Valuation</button>
                         </div>
                     </div>
 
                     <div class="console-body">
                         <div id="panel-esp32" class="console-panel" role="tabpanel" aria-labelledby="tab-btn-esp32">
+                            <p class="telemetry-explainer"><strong>How it works:</strong> Simulates a street-drain water sensor. Slide the water level up, or click <em>Test glitch spike</em>—the 10-reading filter ignores single-second electrical glitches so it never sends false flood alerts.</p>
                             <div class="metrics-grid">
                                 <div class="metric-cell">
-                                    <span class="metric-label">Water depth</span>
+                                    <span class="metric-label">Water level</span>
                                     <span id="hero-esp32-depth" class="metric-value">24.2 <span class="metric-unit">mm</span></span>
+                                    <span class="metric-hint">Safe below 40 mm</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">Raw adc count</span>
+                                    <span class="metric-label">Raw sensor number</span>
                                     <span id="hero-esp32-counts" class="metric-value">2067</span>
+                                    <span class="metric-hint">0 to 4095 chip scale</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">Voltage</span>
+                                    <span class="metric-label">Signal voltage</span>
                                     <span id="hero-esp32-volts" class="metric-value">1.666 <span class="metric-unit">V</span></span>
+                                    <span class="metric-hint">0 to 3.3 V wire signal</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">Debounce status</span>
-                                    <span id="hero-esp32-status" class="metric-value metric-value--ok">Nominal (&lt; 40mm)</span>
+                                    <span class="metric-label">Alert status</span>
+                                    <span id="hero-esp32-status" class="metric-value metric-value--ok">Safe (below 40 mm)</span>
+                                    <span class="metric-hint">Triggers WhatsApp at 70+ mm</span>
                                 </div>
                             </div>
 
                             <div>
-                                <div class="metric-label">10-sample debounce window (4000 ms)</div>
+                                <div class="metric-label">Last 10 sensor readings (ignores single glitches)</div>
                                 <div id="debounce-buffer-cells" class="debounce-strip" aria-label="10-sample moving median buffer">
                                     <span class="buffer-cell buffer-cell--ok"></span><span class="buffer-cell buffer-cell--ok"></span>
                                     <span class="buffer-cell buffer-cell--ok"></span><span class="buffer-cell buffer-cell--ok"></span>
@@ -290,33 +295,38 @@
 
                             <div class="console-controls-row">
                                 <div class="slider-group">
-                                    <label for="hero-depth-slider" class="slider-label">Depth (mm):</label>
+                                    <label for="hero-depth-slider" class="slider-label">Water level (mm):</label>
                                     <input type="range" id="hero-depth-slider" class="range-input" min="0" max="100" step="0.5" value="24">
                                 </div>
                                 <div class="nav-actions">
-                                    <button type="button" id="hero-btn-spike" class="btn btn--sm">Inject 92mm spike</button>
-                                    <button type="button" id="hero-btn-flood" class="btn btn--sm">Simulate flood</button>
+                                    <button type="button" id="hero-btn-spike" class="btn btn--sm">Test glitch spike (+92mm)</button>
+                                    <button type="button" id="hero-btn-flood" class="btn btn--sm">Test real flood</button>
                                 </div>
                             </div>
                         </div>
 
                         <div id="panel-media3" class="console-panel" role="tabpanel" aria-labelledby="tab-btn-media3" hidden>
+                            <p class="telemetry-explainer"><strong>How it works:</strong> Pick a song below to watch the Android music engine extract the 6 dominant colors from the album cover and animate 16 live audio bars smoothly.</p>
                             <div class="metrics-grid">
                                 <div class="metric-cell">
-                                    <span class="metric-label">Active track</span>
+                                    <span class="metric-label">Now playing</span>
                                     <span id="media3-track-title" class="metric-value">After Hours</span>
+                                    <span class="metric-hint">Live MediaSession hook</span>
                                 </div>
                                 <div class="metric-cell">
                                     <span class="metric-label">Artist</span>
                                     <span id="media3-track-artist" class="metric-value">The Weeknd</span>
+                                    <span class="metric-hint">Synced automatically</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">Audio frame</span>
+                                    <span class="metric-label">Audio quality</span>
                                     <span id="media3-track-format" class="metric-value">FLAC 24-bit</span>
+                                    <span class="metric-hint">Lossless stream</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">Shader budget</span>
+                                    <span class="metric-label">Render speed</span>
                                     <span class="metric-value">6.4 <span class="metric-unit">ms</span></span>
+                                    <span class="metric-hint">Smooth 120 fps GPU blur</span>
                                 </div>
                             </div>
 
@@ -327,7 +337,7 @@
                                 <div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div><div class="spectrum-bar"></div>
                             </div>
 
-                            <div id="media3-swatches" class="palette-swatches" aria-label="Extracted Octree swatches"></div>
+                            <div id="media3-swatches" class="palette-swatches" aria-label="Colors pulled from album cover"></div>
 
                             <div class="console-controls-row">
                                 <div class="nav-actions">
@@ -339,44 +349,48 @@
                         </div>
 
                         <div id="panel-dcf" class="console-panel" role="tabpanel" aria-labelledby="tab-btn-dcf" hidden>
+                            <p class="telemetry-explainer"><strong>How it works:</strong> Estimates what a company's stock is truly worth from its future cash. Slide the risk rate or growth rate to see how the fair share price changes.</p>
                             <div class="metrics-grid">
                                 <div class="metric-cell">
-                                    <span class="metric-label">PV explicit (5y)</span>
+                                    <span class="metric-label">Next 5 years cash</span>
                                     <span id="dcf-pv-explicit" class="metric-value">$768.4M</span>
+                                    <span class="metric-hint">Discounted to today</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">PV terminal</span>
+                                    <span class="metric-label">Long-term value</span>
                                     <span id="dcf-pv-terminal" class="metric-value">$1.94B</span>
+                                    <span class="metric-hint">Value after Year 5</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">Enterprise value</span>
+                                    <span class="metric-label">Total company worth</span>
                                     <span id="dcf-ev-val" class="metric-value">$2.71B</span>
+                                    <span class="metric-hint">Enterprise Value</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">Intrinsic / share</span>
+                                    <span class="metric-label">Fair stock price</span>
                                     <span id="dcf-price-val" class="metric-value">$179.40</span>
-                                    <span id="dcf-mos-val" class="metric-unit">+15.0% MoS</span>
+                                    <span id="dcf-mos-val" class="metric-unit">+15.0% (Undervalued)</span>
                                 </div>
                             </div>
 
                             <div class="console-controls-row">
                                 <div class="slider-group">
-                                    <label for="dcf-wacc-slider" class="slider-label">WACC (<span id="dcf-wacc-readout" class="num">9.5%</span>)</label>
+                                    <label for="dcf-wacc-slider" class="slider-label">Risk rate / WACC (<span id="dcf-wacc-readout" class="num">9.5%</span>)</label>
                                     <input type="range" id="dcf-wacc-slider" class="range-input" min="6.0" max="15.0" step="0.1" value="9.5">
                                 </div>
                                 <div class="slider-group">
-                                    <label for="dcf-gterm-slider" class="slider-label">Terminal g (<span id="dcf-gterm-readout" class="num">2.5%</span>)</label>
+                                    <label for="dcf-gterm-slider" class="slider-label">Long-term growth (<span id="dcf-gterm-readout" class="num">2.5%</span>)</label>
                                     <input type="range" id="dcf-gterm-slider" class="range-input" min="1.0" max="5.0" step="0.1" value="2.5">
                                 </div>
                                 <div class="slider-group">
-                                    <label for="dcf-cagr-slider" class="slider-label">5-year CAGR (<span id="dcf-cagr-readout" class="num">12.0%</span>)</label>
+                                    <label for="dcf-cagr-slider" class="slider-label">5-year cash growth (<span id="dcf-cagr-readout" class="num">12.0%</span>)</label>
                                     <input type="range" id="dcf-cagr-slider" class="range-input" min="4.0" max="25.0" step="0.5" value="12.0">
                                 </div>
                             </div>
                         </div>
 
                         <div id="hero-terminal" class="console-terminal-view" aria-live="polite">
-                            <div>[INIT] GPIO 34 50Hz polling online, 1420 baseline</div>
+                            <div>[READY] Street water sensor online. Watching readings 50 times per second.</div>
                         </div>
                     </div>
                 </div>

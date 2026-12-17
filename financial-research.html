@@ -82,43 +82,47 @@
 
                     <div class="console-body">
                         <div id="panel-dcf" class="console-panel">
+                            <p class="telemetry-explainer"><strong>How it works:</strong> Estimates what a company's stock is truly worth from its future cash. Slide the risk rate or growth rate to see how the fair share price changes.</p>
                             <div class="metrics-grid">
                                 <div class="metric-cell">
-                                    <span class="metric-label">PV explicit (5y)</span>
+                                    <span class="metric-label">Next 5 years cash</span>
                                     <span id="dcf-pv-explicit" class="metric-value">$768.4M</span>
+                                    <span class="metric-hint">Discounted to today</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">PV terminal</span>
+                                    <span class="metric-label">Long-term value</span>
                                     <span id="dcf-pv-terminal" class="metric-value">$1.94B</span>
+                                    <span class="metric-hint">Value after Year 5</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">Enterprise value</span>
+                                    <span class="metric-label">Total company worth</span>
                                     <span id="dcf-ev-val" class="metric-value">$2.71B</span>
+                                    <span class="metric-hint">Enterprise Value</span>
                                 </div>
                                 <div class="metric-cell">
-                                    <span class="metric-label">Intrinsic / share</span>
+                                    <span class="metric-label">Fair stock price</span>
                                     <span id="dcf-price-val" class="metric-value">$179.40</span>
-                                    <span id="dcf-mos-val" class="metric-unit">+15.0% MoS</span>
+                                    <span id="dcf-mos-val" class="metric-unit">+15.0% (Undervalued)</span>
                                 </div>
                             </div>
 
                             <div class="console-controls-row">
                                 <div class="slider-group">
-                                    <label for="dcf-wacc-slider" class="slider-label">WACC (<span id="dcf-wacc-readout" class="num">9.5%</span>)</label>
+                                    <label for="dcf-wacc-slider" class="slider-label">Risk rate / WACC (<span id="dcf-wacc-readout" class="num">9.5%</span>)</label>
                                     <input type="range" id="dcf-wacc-slider" class="range-input" min="6.0" max="15.0" step="0.1" value="9.5">
                                 </div>
                                 <div class="slider-group">
-                                    <label for="dcf-gterm-slider" class="slider-label">Terminal g (<span id="dcf-gterm-readout" class="num">2.5%</span>)</label>
+                                    <label for="dcf-gterm-slider" class="slider-label">Long-term growth (<span id="dcf-gterm-readout" class="num">2.5%</span>)</label>
                                     <input type="range" id="dcf-gterm-slider" class="range-input" min="1.0" max="10.0" step="0.1" value="2.5">
                                 </div>
                                 <div class="slider-group">
-                                    <label for="dcf-cagr-slider" class="slider-label">5-year CAGR (<span id="dcf-cagr-readout" class="num">12.0%</span>)</label>
+                                    <label for="dcf-cagr-slider" class="slider-label">5-year cash growth (<span id="dcf-cagr-readout" class="num">12.0%</span>)</label>
                                     <input type="range" id="dcf-cagr-slider" class="range-input" min="4.0" max="25.0" step="0.5" value="12.0">
                                 </div>
                             </div>
 
                             <div id="hero-terminal" class="console-terminal-view" aria-live="polite">
-                                <div>[INIT] Two-stage FCFF model ready · Base FCF $158.0M</div>
+                                <div>[READY] Stock valuation calculator ready (Base yearly cash flow: $158.0M).</div>
                             </div>
                         </div>
                     </div>
