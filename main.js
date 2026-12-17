@@ -512,7 +512,7 @@
     const panels = document.querySelectorAll('[role="tabpanel"]');
 
     tabs.forEach((tab) => {
-      const targetDomain = tab.getAttribute('data-domain');
+      const targetDomain = tab.getAttribute('data-domain') || (tab.getAttribute('aria-controls') || '').replace(/^panel-/, '');
       const isSelected = targetDomain === domainId;
       tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
       if (isSelected) {
@@ -523,7 +523,7 @@
     });
 
     panels.forEach((panel) => {
-      const panelDomain = panel.getAttribute('data-domain');
+      const panelDomain = panel.getAttribute('data-domain') || (panel.id || '').replace(/^panel-/, '');
       if (panelDomain === domainId) {
         panel.removeAttribute('hidden');
       } else {
@@ -612,7 +612,7 @@
     const tabBtns = document.querySelectorAll('[role="tab"]');
     tabBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const domain = btn.getAttribute('data-domain');
+        const domain = btn.getAttribute('data-domain') || (btn.getAttribute('aria-controls') || '').replace(/^panel-/, '');
         if (domain) switchDomainTab(domain);
       });
     });
