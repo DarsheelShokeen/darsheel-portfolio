@@ -404,10 +404,70 @@ h3 {
               border-color var(--dur-short) var(--ease-out);
 }
 
+.carousel-slide:nth-child(odd) { transform: rotate(-0.8deg); }
+.carousel-slide:nth-child(even) { transform: rotate(0.8deg); }
+
 .carousel-slide:hover {
-  transform: translateY(-4px);
+  transform: rotate(0deg) translateY(-6px);
   border-color: var(--color-taupe);
 }
+
+/* Rotating hero seal & floating footer tags (lottie-portfolio kinetic signature) */
+.hero-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.hero-seal-ring {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  color: var(--color-taupe);
+}
+
+.split-word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.split-word {
+  display: inline-block;
+}
+
+.footer-float-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.float-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-condensed);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  background: var(--color-mocha);
+  color: var(--color-linen);
+  box-shadow: var(--shadow-card);
+}
+
+.float-chip--taupe {
+  background: var(--color-taupe);
+  color: var(--color-paper);
+}
+
+.float-chip--linen {
+  background: var(--color-linen);
+  color: var(--color-paper);
+}
+
+.float-chip:nth-child(odd) { transform: rotate(-3deg); }
+.float-chip:nth-child(even) { transform: rotate(2.5deg); }
 
 .slide-media {
   grid-column: span 7;

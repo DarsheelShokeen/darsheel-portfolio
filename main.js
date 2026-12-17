@@ -770,53 +770,93 @@
         }, { once: true });
       }
 
+      // Continuous rotating hero seal (paused when tab hidden)
+      const sealRing = document.querySelector('.hero-seal-ring');
+      let sealTween = null;
+      if (sealRing) {
+        sealTween = gsap.to(sealRing, { rotation: 360, duration: 18, repeat: -1, ease: 'none' });
+        document.addEventListener('visibilitychange', () => {
+          if (sealTween) document.hidden ? sealTween.pause() : sealTween.resume();
+        });
+      }
+
+      // Word-by-word GSAP staggered reveal for major section headings (preserves unsplit aria-label)
+      document.querySelectorAll('.section-title').forEach((heading) => {
+        const rawText = heading.textContent.trim();
+        if (!rawText) return;
+        heading.setAttribute('aria-label', rawText);
+        const words = rawText.split(/\s+/);
+        heading.innerHTML = words
+          .map((w) => `<span class="split-word-wrap" aria-hidden="true"><span class="split-word">${w}</span></span>`)
+          .join(' ');
+      });
+
       // Hero intro (subtle y + opacity settle; navigation & CTA remain readable immediately)
       gsap.from('.hero-monument-title', {
-        y: 26,
-        opacity: 0.25,
-        duration: 0.7,
+        y: 34,
+        opacity: 0.2,
+        duration: 0.85,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
 
       gsap.from('.dock-thumb', {
-        y: 16,
+        y: 20,
         opacity: 0,
-        duration: 0.45,
-        stagger: 0.06,
+        duration: 0.5,
+        stagger: 0.07,
         delay: 0.15,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
       });
 
-      // Scroll-triggered staggered section & card choreography
+      // Scroll-triggered staggered section & word-by-word heading choreography
       if (typeof window.ScrollTrigger !== 'undefined') {
+        gsap.utils.toArray('.section-title').forEach((heading) => {
+          const splitWords = heading.querySelectorAll('.split-word');
+          if (splitWords.length > 0) {
+            gsap.from(splitWords, {
+              yPercent: 110,
+              opacity: 0,
+              duration: 0.65,
+              stagger: 0.06,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: heading, start: 'top 88%', once: true },
+            });
+          }
+        });
+
         gsap.utils.toArray('.reveal').forEach((el) => {
           gsap.from(el, {
-            y: 24,
+            y: 28,
             opacity: 0,
-            duration: 0.65,
+            duration: 0.7,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 86%',
-              once: true,
-            },
+            scrollTrigger: { trigger: el, start: 'top 86%', once: true },
           });
         });
 
         const backdropWord = document.querySelector('.backdrop-word');
         if (backdropWord) {
           gsap.to(backdropWord, {
-            yPercent: -12,
+            yPercent: -14,
             ease: 'none',
-            scrollTrigger: {
-              trigger: '.backdrop-section',
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.6,
-            },
+            scrollTrigger: { trigger: '.backdrop-section', start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+          });
+        }
+
+        const floatChips = gsap.utils.toArray('.float-chip');
+        if (floatChips.length > 0) {
+          gsap.from(floatChips, {
+            y: 36,
+            opacity: 0,
+            stagger: 0.08,
+            duration: 0.6,
+            ease: 'back.out(1.4)',
+            clearProps: 'y,opacity',
+            scrollTrigger: { trigger: '.footer-float-strip', start: 'top 92%', once: true },
           });
         }
       }

@@ -2,7 +2,7 @@
 #  InfinityFree / Apache Configuration for Darsheel Portfolio & Web Apps
 # ==============================================================================
 
-DirectoryIndex index.php index.html
+DirectoryIndex index.html index.php
 
 # Enforce HTTPS redirect
 RewriteEngine On
