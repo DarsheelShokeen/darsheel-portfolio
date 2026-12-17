@@ -53,39 +53,42 @@
           title: 'After Hours',
           artist: 'The Weeknd',
           format: '48.0 kHz / 24-bit PCM',
+          coverSrc: 'assets/images/album-after-hours.jpg',
           swatches: {
-            dominant: '#180B13',
-            vibrant: '#00E5FF',
-            muted: '#9F1239',
-            lightVibrant: '#FECDD3',
-            darkMuted: '#4C0519',
-            darkVibrant: '#E11D48',
+            dominant: '#36381D',
+            vibrant: '#611310',
+            muted: '#9D6535',
+            lightVibrant: '#B0C8B9',
+            darkMuted: '#090A0C',
+            darkVibrant: '#331C0F',
           },
         },
         {
           title: 'Random Access Memories',
           artist: 'Daft Punk',
           format: '96.0 kHz / 24-bit FLAC',
+          coverSrc: 'assets/images/album-ram.jpg',
           swatches: {
-            dominant: '#0B1329',
-            vibrant: '#0284C7',
-            muted: '#334155',
-            lightVibrant: '#BAE6FD',
-            darkMuted: '#0F172A',
-            darkVibrant: '#1D4ED8',
+            dominant: '#090D0E',
+            vibrant: '#D5CDAC',
+            muted: '#8D9EBA',
+            lightVibrant: '#F0F2D6',
+            darkMuted: '#0A0B0D',
+            darkVibrant: '#775C4F',
           },
         },
         {
           title: 'Currents',
           artist: 'Tame Impala',
           format: '44.1 kHz / 16-bit Lossless',
+          coverSrc: 'assets/images/album-currents.jpg',
           swatches: {
-            dominant: '#1C0D29',
-            vibrant: '#A855F7',
-            muted: '#701A75',
-            lightVibrant: '#F0ABFC',
-            darkMuted: '#3B0764',
-            darkVibrant: '#9333EA',
+            dominant: '#604E68',
+            vibrant: '#843B51',
+            muted: '#76617C',
+            lightVibrant: '#BEA7AF',
+            darkMuted: '#111110',
+            darkVibrant: '#261D32',
           },
         },
       ],
@@ -323,6 +326,17 @@
     const trackFormat = document.getElementById('media3-track-format');
     if (trackFormat) trackFormat.textContent = track.format;
 
+    const coverImg = document.getElementById('media3-cover-img');
+    if (coverImg && track.coverSrc) {
+      coverImg.src = track.coverSrc;
+      coverImg.alt = `${track.title} album cover by ${track.artist}`;
+    }
+
+    const spectrumBars = document.querySelectorAll('#spectrum-visualizer .spectrum-bar');
+    spectrumBars.forEach((bar) => {
+      bar.style.background = `linear-gradient(180deg, ${track.swatches.lightVibrant}, ${track.swatches.vibrant})`;
+    });
+
     // Update Swatches
     const swatchContainer = document.getElementById('media3-swatches');
     if (swatchContainer) {
@@ -349,10 +363,10 @@
     const trackBtns = document.querySelectorAll('.track-select-btn');
     trackBtns.forEach((btn, idx) => {
       if (idx === trackIndex) {
-        btn.classList.add('active');
+        btn.classList.add('active', 'is-active');
         btn.setAttribute('aria-pressed', 'true');
       } else {
-        btn.classList.remove('active');
+        btn.classList.remove('active', 'is-active');
         btn.setAttribute('aria-pressed', 'false');
       }
     });

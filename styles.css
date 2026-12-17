@@ -762,6 +762,39 @@ h3 {
 .buffer-cell--warn { background: var(--color-taupe); }
 .buffer-cell--bad { background: var(--color-error); }
 
+.media3-stage {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: stretch;
+}
+.media3-artwork-wrap {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+  border: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper-3);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.media3-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+@media (max-width: 720px) {
+  .media3-stage {
+    grid-template-columns: 1fr;
+  }
+  .media3-artwork-wrap {
+    width: 140px;
+    height: 140px;
+  }
+}
+
 .spectrum-visualizer {
   display: flex;
   align-items: flex-end;
