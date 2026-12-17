@@ -10,15 +10,15 @@
     <meta name="description" content="Portfolio of Darsheel Shokeen: Computer Science student in Delhi. Edge IoT, Android Media3, EdTech, and valuation modeling.">
     <link rel="canonical" href="https://darsheelshokeen.xo.je/">
 
-    <!-- Typography: Funnel Display & Funnel Sans (Refract Theme) -->
+    <!-- Typography: Syne, Barlow Condensed, Plus Jakarta Sans, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500&family=Funnel+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
-    <!-- Stylesheets: Refract Tokens, Base and Production System -->
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="base.css">
-    <link rel="stylesheet" href="styles.css?v=15.0">
+    <link rel="stylesheet" href="styles.css?v=16.0">
 
     <!-- Favicon Suite -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -28,7 +28,7 @@
 </head>
 <body>
 
-    <!-- Site Navigation: Edge-aligned -->
+    <!-- Floating Espresso Rail Navigation -->
     <header class="site-nav" id="top-nav">
         <div class="nav-container">
             <a href="#hero" class="nav-brand">
@@ -38,8 +38,8 @@
 
             <nav aria-label="Primary Navigation">
                 <ul class="nav-menu">
-                    <li><a href="#work" class="nav-link active">Carousel</a></li>
-                    <li><a href="#about" class="nav-link">Location</a></li>
+                    <li><a href="#work" class="nav-link active">Projects</a></li>
+                    <li><a href="#about" class="nav-link">Capabilities</a></li>
                     <li><a href="#telemetry" class="nav-link">Telemetry</a></li>
                     <li><a href="#architecture" class="nav-link">Register</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -47,62 +47,59 @@
             </nav>
 
             <div class="nav-actions">
-                <a href="mailto:darsheelshokeen@gmail.com" class="btn btn--primary btn--sm">Email direct</a>
+                <a href="mailto:darsheelshokeen@gmail.com" class="btn btn--primary btn--sm">Hire me</a>
             </div>
         </div>
     </header>
 
     <main id="main-content">
 
-        <!-- 1. Hero: Refract Index Posture with Live Animated Water Caustics -->
-        <section class="hero-refract" id="hero">
-            <canvas id="caustic-canvas" class="caustic-canvas" aria-hidden="true"></canvas>
-
+        <!-- 1. Hero: Monumental Espresso Nameplate + Bottom Project Thumbnail Dock -->
+        <section class="hero-lottie" id="hero">
             <div class="container">
-                <div class="hero-refract-grid">
-                    <div class="hero-copy-col reveal is-visible">
-                        <h1 class="hero-title">Resilient systems and reactive software</h1>
-                        <p class="hero-lead">Computer science student in Delhi building edge IoT, Android, and valuation software.</p>
+                <div class="hero-top-meta">
+                    <span class="hero-badge-pill">Independent systems builder</span>
+                    <span class="hero-badge-pill hero-badge-pill--taupe">Based in Delhi, India</span>
+                </div>
+
+                <div class="hero-centerpiece">
+                    <h1 class="hero-monument-title" aria-label="Darsheel">DARSHEEL</h1>
+                    <div class="hero-sub-row">
+                        <p class="hero-lead">Engineering resilient systems, Android media engines, and financial software from scratch.</p>
                         <div class="hero-actions">
-                            <a href="#work" class="btn btn--primary">Swipe case studies</a>
+                            <a href="#work" class="btn btn--primary">Swipe projects</a>
                             <a href="#telemetry" class="btn">Run telemetry</a>
-                            <button type="button" id="caustic-toggle" class="btn btn--sm" aria-pressed="false">Pause light</button>
                         </div>
                     </div>
+                </div>
 
-                    <div class="hero-index-panel clear-panel clear-panel--cast reveal is-visible" aria-label="Quick project index">
-                        <div class="hero-index-head">
-                            <span>Case study consoles</span>
-                            <span>4 shipped</span>
-                        </div>
-                        <a href="smart-flood.html" class="hero-index-row">
-                            <span class="hero-index-name">Smart Flood Alert</span>
-                            <span class="hero-index-meta">Edge IoT</span>
-                        </a>
-                        <a href="album-canvas.html" class="hero-index-row">
-                            <span class="hero-index-name">AlbumCanvas</span>
-                            <span class="hero-index-meta">Media3 shaders</span>
-                        </a>
-                        <a href="financial-research.html" class="hero-index-row">
-                            <span class="hero-index-name">Financial Research</span>
-                            <span class="hero-index-meta">DCF valuation</span>
-                        </a>
-                        <a href="lessonplan-maker.html" class="hero-index-row">
-                            <span class="hero-index-name">LessonPlan Maker</span>
-                            <span class="hero-index-meta">5E inquiry</span>
-                        </a>
+                <div class="hero-dock-wrap">
+                    <span class="hero-dock-label">Selected work</span>
+                    <div class="hero-dock" aria-label="Quick jump project thumbnails">
+                        <button type="button" class="dock-thumb is-active" aria-label="Jump to Smart Flood Alert" aria-pressed="true">
+                            <img src="assets/images/smartflood-cover.webp" alt="Smart Flood Alert thumbnail" width="192" height="120">
+                        </button>
+                        <button type="button" class="dock-thumb" aria-label="Jump to AlbumCanvas" aria-pressed="false">
+                            <img src="assets/images/albumcanvas-cover.webp" alt="AlbumCanvas thumbnail" width="192" height="120">
+                        </button>
+                        <button type="button" class="dock-thumb" aria-label="Jump to Financial Research" aria-pressed="false">
+                            <img src="assets/images/financial-research-cover.webp" alt="Financial Research thumbnail" width="192" height="120">
+                        </button>
+                        <button type="button" class="dock-thumb" aria-label="Jump to LessonPlan Maker" aria-pressed="false">
+                            <img src="assets/images/lessonplan-cover.webp" alt="LessonPlan Maker thumbnail" width="192" height="120">
+                        </button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. Swipeable Project Carousel (Horizontal Snap Rail + Drag/Button Swiping) -->
+        <!-- 2. Swipeable Project Carousel -->
         <section class="section" id="work">
             <div class="container">
                 <div class="section-header reveal">
                     <div>
-                        <h2 class="section-title">Swipe through case studies</h2>
-                        <p class="section-subtitle">Drag, swipe, or step through each 16:10 system capture and open its dedicated telemetry console.</p>
+                        <h2 class="section-title">Selected work</h2>
+                        <p class="section-subtitle">Swipe, drag, or step through each 16:10 system capture and open its dedicated interactive telemetry console.</p>
                     </div>
                     <div class="carousel-controls">
                         <button type="button" id="carousel-prev" class="btn btn--sm" aria-label="Previous project">Prev</button>
@@ -113,7 +110,7 @@
             </div>
 
             <div id="project-carousel" class="carousel-track" tabindex="0" aria-label="Swipeable case study carousel">
-                <article class="carousel-slide clear-panel">
+                <article class="carousel-slide">
                     <div class="fig slide-media">
                         <img src="assets/images/smartflood-cover.webp" alt="Smart Flood Alert ESP32 telemetry dashboard" width="1600" height="1000">
                     </div>
@@ -128,7 +125,7 @@
                     </div>
                 </article>
 
-                <article class="carousel-slide clear-panel">
+                <article class="carousel-slide">
                     <div class="fig slide-media">
                         <img src="assets/images/albumcanvas-cover.webp" alt="AlbumCanvas Android Media3 screen capture" width="1600" height="1000" loading="lazy">
                     </div>
@@ -143,7 +140,7 @@
                     </div>
                 </article>
 
-                <article class="carousel-slide clear-panel">
+                <article class="carousel-slide">
                     <div class="fig slide-media">
                         <img src="assets/images/financial-research-cover.webp" alt="Financial Research Platform DCF screen capture" width="1600" height="1000" loading="lazy">
                     </div>
@@ -157,7 +154,7 @@
                     </div>
                 </article>
 
-                <article class="carousel-slide clear-panel">
+                <article class="carousel-slide">
                     <div class="fig slide-media">
                         <img src="assets/images/lessonplan-cover.webp" alt="LessonPlan Maker 5E screen capture" width="1600" height="1000" loading="lazy">
                     </div>
@@ -180,19 +177,52 @@
             </div>
         </section>
 
-        <!-- 3. Where It Is (Figure in Sun — Delhi, India) -->
-        <section class="section--band" id="about">
+        <!-- 3. Monumental Backdrop + Floating Tilted Linen Cards (Capabilities) -->
+        <section class="backdrop-section" id="about">
+            <div class="backdrop-word" aria-hidden="true">SYSTEMS</div>
             <div class="container">
-                <div class="sun-figure-grid reveal">
-                    <div class="sun-figure-big">Delhi, India</div>
-                    <div class="sun-figure-meta">
-                        <h2 class="section-title">Available for SWE internships</h2>
-                        <p class="section-subtitle">Computer Science undergraduate building embedded telemetry, Kotlin media tools, and Python financial software.</p>
-                        <div class="hero-actions">
-                            <a href="https://github.com/DarsheelShokeen" target="_blank" rel="noopener noreferrer" class="btn btn--primary">GitHub Profile</a>
-                            <a href="https://www.linkedin.com/in/darsheel-shokeen-523833302" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn Profile</a>
+                <div class="tilted-grid">
+                    <article class="linen-card linen-card--tilt-l reveal">
+                        <h3>Edge IoT and Telemetry</h3>
+                        <p>Deterministic C++ firmware and FastAPI pipelines built to reject electrical noise before firing alerts.</p>
+                        <div class="tag-cluster">
+                            <span class="tilt-pill">ESP32 ADC</span>
+                            <span class="tilt-pill tilt-pill--mocha">Moving Median</span>
+                            <span class="tilt-pill">FastAPI</span>
+                            <span class="tilt-pill tilt-pill--mocha">WhatsApp API</span>
                         </div>
-                    </div>
+                    </article>
+
+                    <article class="linen-card linen-card--tilt-r reveal">
+                        <h3>Android and Shaders</h3>
+                        <p>Low-memory Kotlin media services pairing MediaSession callbacks with hardware-accelerated AGSL shaders.</p>
+                        <div class="tag-cluster">
+                            <span class="tilt-pill">Kotlin</span>
+                            <span class="tilt-pill tilt-pill--mocha">AndroidX Media3</span>
+                            <span class="tilt-pill">AGSL Shaders</span>
+                            <span class="tilt-pill tilt-pill--mocha">32 MB LRU</span>
+                        </div>
+                    </article>
+
+                    <article class="linen-card linen-card--tilt-r reveal">
+                        <h3>Quantitative Modeling</h3>
+                        <p>Two-stage FCFF valuation models with WACC sensitivity matrices and Gordon Growth divergence guards.</p>
+                        <div class="tag-cluster">
+                            <span class="tilt-pill">Python</span>
+                            <span class="tilt-pill tilt-pill--mocha">DCF Engine</span>
+                            <span class="tilt-pill">Sensitivity</span>
+                        </div>
+                    </article>
+
+                    <article class="linen-card linen-card--tilt-l reveal">
+                        <h3>Structured EdTech</h3>
+                        <p>NEP 2020 curriculum generators enforcing timed 5E inquiry phases and Bloom taxonomy schemas.</p>
+                        <div class="tag-cluster">
+                            <span class="tilt-pill">NCERT 5E</span>
+                            <span class="tilt-pill tilt-pill--mocha">JSON Schema</span>
+                            <span class="tilt-pill">Bloom Verbs</span>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -203,11 +233,11 @@
                 <div class="section-header reveal">
                     <div>
                         <h2 class="section-title">Live telemetry switchboard</h2>
-                        <p class="section-subtitle">Test ESP32 debounce filtering, Media3 Octree palettes, or DCF sensitivity directly.</p>
+                        <p class="section-subtitle">Probe ESP32 debounce filtering, Media3 Octree palettes, or DCF sensitivity directly.</p>
                     </div>
                 </div>
 
-                <div class="console-chassis clear-panel clear-panel--cast reveal" role="region" aria-label="Live systems telemetry console">
+                <div class="console-chassis reveal" role="region" aria-label="Live systems telemetry console">
                     <div class="console-header">
                         <div class="console-title-group">
                             <span class="console-title">Station Delhi</span>
@@ -364,7 +394,7 @@
                     <button type="button" class="filter-tab filter-btn" data-filter="web" aria-pressed="false">Web and Finance</button>
                 </div>
 
-                <div class="audit-table-wrap clear-panel">
+                <div class="audit-table-wrap reveal">
                     <table class="audit-table">
                         <thead>
                             <tr>
@@ -412,16 +442,10 @@
 
     </main>
 
-    <!-- 6. Statement Footer -->
+    <!-- 6. Monumental Email Footer (lottie-portfolio signature) -->
     <footer class="site-footer" id="contact">
         <div class="container">
-            <div class="footer-statement reveal">
-                <h2 class="footer-statement-title">Ready to build and ship with your engineering team.</h2>
-                <div class="footer-statement-actions">
-                    <a href="mailto:darsheelshokeen@gmail.com" class="btn btn--primary">darsheelshokeen@gmail.com</a>
-                    <a href="contact.html" class="footer-link">Open contact page</a>
-                </div>
-            </div>
+            <a href="mailto:darsheelshokeen@gmail.com" class="footer-monument-email reveal">darsheelshokeen@gmail.com</a>
 
             <div class="footer-bottom">
                 <div class="footer-links-inline">
@@ -432,12 +456,18 @@
                     <a href="financial-research.html" class="footer-link">Financial Research</a>
                     <a href="lessonplan-maker.html" class="footer-link">LessonPlan</a>
                     <a href="projects.html" class="footer-link">Projects</a>
+                    <a href="https://github.com/DarsheelShokeen" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+                    <a href="https://www.linkedin.com/in/darsheel-shokeen-523833302" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
                 </div>
-                <span>&copy; 2026 Darsheel Shokeen</span>
+                <span>&copy; 2026 Darsheel Shokeen · Delhi, India</span>
             </div>
         </div>
     </footer>
 
-    <script src="main.js"></script>
+    <!-- Motion Stack: Lenis (sole smooth-scroll engine) + GSAP 3 + ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="main.js" defer></script>
 </body>
 </html>

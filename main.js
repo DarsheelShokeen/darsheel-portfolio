@@ -736,24 +736,93 @@
       }
     });
 
-    // 9. Scroll Reveal Choreography (GPU transform + opacity only)
-    document.documentElement.classList.add('js-ready');
-    const revealEls = document.querySelectorAll('.reveal');
-    if (revealEls.length > 0 && 'IntersectionObserver' in window) {
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            revealObserver.unobserve(entry.target);
-          }
+    // 9. GSAP + ScrollTrigger + Lenis Smooth Scroll Choreography (bypassed under reduced motion)
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lenisInstance = null;
+
+    if (!prefersReduced && typeof window.gsap !== 'undefined') {
+      const gsap = window.gsap;
+      if (typeof window.ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(window.ScrollTrigger);
+      }
+
+      if (typeof window.Lenis !== 'undefined') {
+        lenisInstance = new window.Lenis({
+          duration: 1.05,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
         });
-      }, { threshold: 0.12 });
-      revealEls.forEach((el) => revealObserver.observe(el));
-    } else {
-      revealEls.forEach((el) => el.classList.add('is-visible'));
+
+        if (typeof window.ScrollTrigger !== 'undefined') {
+          lenisInstance.on('scroll', window.ScrollTrigger.update);
+        }
+
+        const rafTick = (time) => {
+          lenisInstance.raf(time * 1000);
+        };
+        gsap.ticker.add(rafTick);
+        gsap.ticker.lagSmoothing(0);
+
+        window.addEventListener('pagehide', () => {
+          gsap.ticker.remove(rafTick);
+          if (lenisInstance) lenisInstance.destroy();
+          if (window.ScrollTrigger) window.ScrollTrigger.killAll();
+        }, { once: true });
+      }
+
+      // Hero intro (subtle y + opacity settle; navigation & CTA remain readable immediately)
+      gsap.from('.hero-monument-title', {
+        y: 26,
+        opacity: 0.25,
+        duration: 0.7,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
+      gsap.from('.dock-thumb', {
+        y: 16,
+        opacity: 0,
+        duration: 0.45,
+        stagger: 0.06,
+        delay: 0.15,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+      });
+
+      // Scroll-triggered staggered section & card choreography
+      if (typeof window.ScrollTrigger !== 'undefined') {
+        gsap.utils.toArray('.reveal').forEach((el) => {
+          gsap.from(el, {
+            y: 24,
+            opacity: 0,
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              once: true,
+            },
+          });
+        });
+
+        const backdropWord = document.querySelector('.backdrop-word');
+        if (backdropWord) {
+          gsap.to(backdropWord, {
+            yPercent: -12,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.backdrop-section',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.6,
+            },
+          });
+        }
+      }
     }
 
-    // 10. Swipeable Horizontal Project Carousel (Drag + Touch + Buttons + Keyboard)
+    // 10. Swipeable Horizontal Project Carousel + Hero Thumbnail Dock Sync
     const track = document.getElementById('project-carousel');
     if (track) {
       const slides = Array.from(track.querySelectorAll('.carousel-slide'));
@@ -761,6 +830,7 @@
       const nextBtn = document.getElementById('carousel-next');
       const counterEl = document.getElementById('carousel-counter');
       const dots = Array.from(document.querySelectorAll('.carousel-dot'));
+      const dockThumbs = Array.from(document.querySelectorAll('.dock-thumb'));
       let activeIdx = 0;
 
       function syncCarouselUI(idx) {
@@ -771,13 +841,24 @@
         dots.forEach((dot, i) => {
           dot.setAttribute('aria-selected', i === activeIdx ? 'true' : 'false');
         });
+        dockThumbs.forEach((thumb, i) => {
+          thumb.classList.toggle('is-active', i === activeIdx);
+          thumb.setAttribute('aria-pressed', i === activeIdx ? 'true' : 'false');
+        });
       }
 
-      function scrollToSlide(idx) {
+      function scrollToSlide(idx, alsoScrollToCarousel = false) {
         const clamped = Math.max(0, Math.min(slides.length - 1, idx));
         const target = slides[clamped];
         if (target) {
-          track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+          if (alsoScrollToCarousel) {
+            const workSection = document.getElementById('work');
+            if (workSection) {
+              if (lenisInstance) lenisInstance.scrollTo(workSection);
+              else workSection.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+            }
+          }
+          track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: prefersReduced ? 'auto' : 'smooth' });
           syncCarouselUI(clamped);
         }
       }
@@ -785,13 +866,13 @@
       if (prevBtn) prevBtn.addEventListener('click', () => scrollToSlide(activeIdx - 1));
       if (nextBtn) nextBtn.addEventListener('click', () => scrollToSlide(activeIdx + 1));
       dots.forEach((dot, i) => dot.addEventListener('click', () => scrollToSlide(i)));
+      dockThumbs.forEach((thumb, i) => thumb.addEventListener('click', () => scrollToSlide(i, true)));
 
       track.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') { e.preventDefault(); scrollToSlide(activeIdx + 1); }
         if (e.key === 'ArrowLeft') { e.preventDefault(); scrollToSlide(activeIdx - 1); }
       });
 
-      // Pointer drag-to-swipe for desktop mice
       let isDown = false;
       let startX = 0;
       let scrollStart = 0;
@@ -812,7 +893,6 @@
         track.classList.remove('is-dragging');
       });
 
-      // Sync active slide indicator on scroll
       let scrollTimer = null;
       track.addEventListener('scroll', () => {
         clearTimeout(scrollTimer);
@@ -828,78 +908,7 @@
       }, { passive: true });
     }
 
-    // 11. Refract Water Caustics Ambient Canvas (pauses off-screen & reduced motion)
-    const causticCanvas = document.getElementById('caustic-canvas');
-    if (causticCanvas && causticCanvas.getContext) {
-      const ctx = causticCanvas.getContext('2d');
-      const toggleBtn = document.getElementById('caustic-toggle');
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let causticPaused = reduced;
-      let causticVisible = true;
-      let phase = 0;
-
-      function resizeCaustic() {
-        const rect = causticCanvas.getBoundingClientRect();
-        causticCanvas.width = Math.max(320, Math.floor(rect.width * 0.5));
-        causticCanvas.height = Math.max(240, Math.floor(rect.height * 0.5));
-      }
-
-      function drawCaustics(t) {
-        const w = causticCanvas.width;
-        const h = causticCanvas.height;
-        ctx.clearRect(0, 0, w, h);
-
-        // Soft pool aqua wash
-        ctx.fillStyle = 'rgba(176, 224, 238, 0.28)';
-        ctx.fillRect(0, 0, w, h);
-
-        // Intersecting caustic ribbons
-        ctx.lineWidth = 1.4;
-        for (let i = 0; i < 14; i++) {
-          const yBase = (h / 13) * i;
-          ctx.strokeStyle = i % 3 === 0 ? 'rgba(255, 254, 250, 0.72)' : 'rgba(122, 194, 220, 0.34)';
-          ctx.beginPath();
-          for (let x = 0; x <= w; x += 18) {
-            const wave1 = Math.sin(x * 0.016 + t * 0.0012 + i * 0.7) * 18;
-            const wave2 = Math.cos(x * 0.011 - t * 0.0009 + i * 1.1) * 14;
-            const y = yBase + wave1 + wave2;
-            if (x === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.stroke();
-        }
-      }
-
-      resizeCaustic();
-      drawCaustics(0);
-      window.addEventListener('resize', () => { resizeCaustic(); drawCaustics(phase); });
-
-      if ('IntersectionObserver' in window) {
-        const visObs = new IntersectionObserver((entries) => {
-          causticVisible = entries[0].isIntersecting;
-        }, { threshold: 0.05 });
-        visObs.observe(causticCanvas);
-      }
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', () => {
-          causticPaused = !causticPaused;
-          toggleBtn.textContent = causticPaused ? 'Resume light' : 'Pause light';
-          toggleBtn.setAttribute('aria-pressed', causticPaused ? 'true' : 'false');
-        });
-      }
-
-      function stepCaustics(ts) {
-        if (!causticPaused && causticVisible) {
-          phase = ts;
-          drawCaustics(phase);
-        }
-        requestAnimationFrame(stepCaustics);
-      }
-      requestAnimationFrame(stepCaustics);
-    }
-
-    // 12. Start requestAnimationFrame Loop
+    // 11. Start requestAnimationFrame Loop
     animFrameId = requestAnimationFrame(telemetryLoop);
   });
 })();
